@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: testcity-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: testcity_root
+      MARIADB_DATABASE: testcity
+      MARIADB_USER: testcity
+      MARIADB_PASSWORD: testcity
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ./data:/var/lib/mysql

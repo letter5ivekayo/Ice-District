@@ -1,0 +1,30 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  lint-lua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install luacheck
+        run: sudo apt-get update && sudo apt-get install -y luarocks && sudo luarocks install luacheck
+      - name: Luacheck local resources
+        run: luacheck "resources/[local]"
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every local resource has an fxmanifest
+        run: |
+          for d in resources/\[local\]/*/; do
+            [ -f "${d}fxmanifest.lua" ] || { echo "Missing fxmanifest in $d"; exit 1; }
+          done
+      - name: No secrets committed
+        run: |
+          if git ls-files | grep -E '(^|/)secrets\.cfg$'; then exit 1; fi
+          if grep -rIn --exclude-dir=.git --exclude=secrets.cfg.example -E 'sv_licenseKey "[a-zA-Z0-9]{20,}"' .; then exit 1; fi
+      - name: resources.txt well-formed
+        run: awk -F'|' '!/^#/ && NF && NF!=3 {print "bad line: "$0; bad=1} END{exit bad}' resources.txt

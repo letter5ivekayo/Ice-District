@@ -1,0 +1,12 @@
+secrets.cfg
+cache/
+txData/
+logs/
+*.log
+resources/[[]qb]/*
+!resources/[[]qb]/.gitkeep
+database/data/
+.env
+.DS_Store
+.vscode/
+.idea/
