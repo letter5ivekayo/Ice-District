@@ -21,3 +21,10 @@ qb-management|https://github.com/qbcore-framework/qb-management|main
 qb-loading|https://github.com/qbcore-framework/qb-loading|main
 PolyZone|https://github.com/mkafrin/PolyZone|master
 qb-weapons|https://github.com/qbcore-framework/qb-weapons|main
+qb-cityhall|https://github.com/qbcore-framework/qb-cityhall|main
+qb-doorlock|https://github.com/qbcore-framework/qb-doorlock|main
+qb-shops|https://github.com/qbcore-framework/qb-shops|main
+qb-vehicleshop|https://github.com/qbcore-framework/qb-vehicleshop|main
+qb-houses|https://github.com/qbcore-framework/qb-houses|main
+qb-policejob|https://github.com/qbcore-framework/qb-policejob|main
+qb-ambulancejob|https://github.com/qbcore-framework/qb-ambulancejob|main

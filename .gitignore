@@ -16,3 +16,4 @@ resources/[[]managers]/
 resources/[[]system]/
 resources/[[]test]/
 .replxx_history
+db/
