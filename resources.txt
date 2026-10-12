@@ -20,3 +20,4 @@ qb-banking|https://github.com/qbcore-framework/qb-banking|main
 qb-management|https://github.com/qbcore-framework/qb-management|main
 qb-loading|https://github.com/qbcore-framework/qb-loading|main
 PolyZone|https://github.com/mkafrin/PolyZone|master
+qb-weapons|https://github.com/qbcore-framework/qb-weapons|main
