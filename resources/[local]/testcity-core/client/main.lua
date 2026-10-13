@@ -35,3 +35,7 @@ RegisterNetEvent('testcity-core:client:coords', function()
     print(text)
     QBCore.Functions.Notify(text, 'primary', 8000)
 end)
+
+RegisterCommand('clothing', function()
+    TriggerEvent('illenium-appearance:client:openClothingShop', true)
+end, false)
