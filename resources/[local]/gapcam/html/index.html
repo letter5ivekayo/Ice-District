@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Gap Cam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root">
+
+        <!-- Soft fades behind the text so it stays readable on any scene -->
+        <div class="scrim top"></div>
+        <div class="scrim bottom"></div>
+
+        <!-- Viewfinder -->
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+        <div class="reticle"><span></span><span></span></div>
+
+        <!-- Top left: recording indicator + timecode -->
+        <div id="rec" class="hud">
+            <div class="rec-row">
+                <span class="rec-dot" id="rec-dot"></span>
+                <span id="rec-state">REC</span>
+                <span class="mono" id="rec-time">00:00:00</span>
+            </div>
+            <div class="sub" id="view-label">Front view</div>
+        </div>
+
+        <!-- Top right: timestamp + speed -->
+        <div id="stamp" class="hud">
+            <div class="mono" id="stamp-date">--</div>
+            <div class="mono big" id="stamp-time">--:--:--</div>
+            <div class="mono" id="speed">0 km/h</div>
+        </div>
+
+        <!-- Top center: nearby vehicles -->
+        <div id="gaps" class="hud">
+            <div class="gap" id="gap-ahead" data-tier="none">
+                <div class="label">
+                    <svg class="chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+                    <span>Ahead</span>
+                </div>
+                <div class="body">
+                    <div class="time"><span class="num">--</span><span class="unit">s</span></div>
+                    <div class="dist"><span class="num">--</span><span class="unit"></span></div>
+                    <div class="bar"><div class="fill"></div></div>
+                </div>
+                <div class="clear-text">CLEAR</div>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="gap" id="gap-behind" data-tier="none">
+                <div class="label">
+                    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    <span>Behind</span>
+                </div>
+                <div class="body">
+                    <div class="time"><span class="num">--</span><span class="unit">s</span></div>
+                    <div class="dist"><span class="num">--</span><span class="unit"></span></div>
+                    <div class="bar"><div class="fill"></div></div>
+                </div>
+                <div class="clear-text">CLEAR</div>
+            </div>
+        </div>
+
+        <!-- Bottom left: zoom -->
+        <div id="zoom" class="hud">
+            <span class="tag">ZOOM</span>
+            <span class="mono" id="zoom-val">NORMAL</span>
+        </div>
+
+        <!-- Bottom center: locked vehicle -->
+        <div id="lock" class="hud" data-tier="none">
+            <div class="lock-head"><span class="lock-ring"></span><span id="lock-label">LOCK · AHEAD</span></div>
+            <div class="lock-main">
+                <div class="time"><span class="num">--</span><span class="unit">s</span></div>
+                <div class="dist"><span class="num">--</span><span class="unit"></span></div>
+            </div>
+            <div class="trend" id="lock-trend">--</div>
+        </div>
+
+        <!-- Right side: top-down tracker -->
+        <div id="tracker">
+            <div class="t-head">
+                <span>TARGET</span>
+                <span class="live" id="tracker-state">Live</span>
+            </div>
+            <div class="radar">
+                <canvas id="tracker-canvas" width="360" height="360"></canvas>
+            </div>
+            <div class="t-foot">
+                <div class="foot-time"><span class="num" id="foot-time">--</span><span class="unit" id="foot-time-unit">s</span></div>
+                <div class="foot-dist" id="foot-dist">--</div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="toasts"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
