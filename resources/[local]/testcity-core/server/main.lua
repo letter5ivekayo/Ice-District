@@ -41,3 +41,8 @@ QBCore.Commands.Add('tc_coords', 'Print current coords (dev)', {}, false, functi
     if not isAllowed(src) then return end
     TriggerClientEvent('testcity-core:client:coords', src)
 end, Config.AllowedGroup)
+
+QBCore.Commands.Add('tc_freecam', 'Toggle freecam (dev)', {}, false, function(src)
+    if not isAllowed(src) then return end
+    TriggerClientEvent('testcity-core:client:toggleFreecam', src)
+end, Config.AllowedGroup)
