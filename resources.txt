@@ -6,7 +6,8 @@ qb-spawn|https://github.com/qbcore-framework/qb-spawn|main
 qb-apartments|https://github.com/qbcore-framework/qb-apartments|main
 qb-interior|https://github.com/qbcore-framework/qb-interior|main
 qb-weathersync|https://github.com/qbcore-framework/qb-weathersync|main
-qb-clothing|https://github.com/qbcore-framework/qb-clothing|main
+ox_lib|https://github.com/overextended/ox_lib|v3.41.0
+illenium-appearance|https://github.com/iLLeniumStudios/illenium-appearance|v5.7.0
 qb-inventory|https://github.com/qbcore-framework/qb-inventory|main
 qb-hud|https://github.com/qbcore-framework/qb-hud|main
 qb-menu|https://github.com/qbcore-framework/qb-menu|main
