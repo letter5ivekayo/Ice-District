@@ -18,6 +18,4 @@ resources/[[]test]/
 .replxx_history
 db/
 resources/[[]maps]/
-resources/[[]clothes]/**/stream/*
-resources/[[]clothes]/**/data/*
 !resources/[[]clothes]/**/.gitkeep
