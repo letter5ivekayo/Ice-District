@@ -12,7 +12,7 @@ Config.FreeLookKey     = 'END'
 Config.MaxRange      = 150.0   -- meters, how far ahead/behind to look
 Config.MaxLateral    = 20.0    -- meters, ignore cars further than this to the side
 Config.PlayersOnly   = false   -- true = ahead/behind panels only count real players
-Config.ScanInterval  = 100     -- ms between scans
+Config.ScanInterval  = 150     -- ms between scans (also how often the lock's line-of-sight is refreshed)
 
 -- Lock to closest vehicle
 Config.LockRange        = 100.0  -- meters, closest vehicle must be within this to lock
@@ -32,7 +32,7 @@ Config.MidGap            = 1.5       -- seconds, HUD turns amber below this
 -- Look and feel (the overlay itself lives in html/style.css if you want to move or restyle things)
 Config.AccentColor      = '#4da3ff'  -- highlight color (your car on the radar, status dot)
 Config.HudBackgroundOpacity = 0.55   -- darkness of the fade behind the top/bottom text and the radar backing: 0 = none, 0.55 = default, 0.85 = very dark
-Config.HudUpdateInterval = 33        -- ms between HUD refreshes (33 = ~30 fps, raise to save performance)
+Config.HudUpdateInterval = 50        -- ms between HUD refreshes (50 = ~20 fps, 33 = ~30 fps, raise to save performance)
 
 -- Tracker window (round top-down radar of the locked car, shown while locked)
 Config.ShowTracker = true
@@ -53,6 +53,7 @@ Config.ZoomMaxOut    = 15.0      -- meters the camera can pull back (zoom out)
 Config.ZoomStep      = 1.5       -- meters moved per scroll notch
 Config.ZoomSpeed     = 10.0      -- how quickly it glides to the new position (higher = snappier)
 Config.ZoomCollision = true      -- stop the camera pushing through buildings/ground
+Config.ZoomCollisionInterval = 50  -- ms between collision checks (async, so it no longer stalls the game; raise to save more)
 
 Config.StartFacing = 'forward'   -- which way the camera points when you turn it on: 'forward' or 'rear'
 

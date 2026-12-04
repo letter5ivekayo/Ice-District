@@ -20,6 +20,7 @@
         if (visible === v) return;
         visible = v;
         root.classList.toggle('visible', v);
+        if (!v) lastDrawKey = '';
     }
 
     function setText(el, value) {
@@ -59,7 +60,10 @@
         setText(el.querySelector('.dist .unit'), data.unit);
 
         const fill = el.querySelector('.fill');
-        if (fill) fill.style.width = Math.round((data.pct || 0) * 100) + '%';
+        if (fill) {
+            const w = Math.round((data.pct || 0) * 100) + '%';
+            if (fill.dataset.w !== w) { fill.dataset.w = w; fill.style.width = w; }
+        }
     }
 
     // ------------------------------------------------------------ locked vehicle (bottom center)
@@ -81,7 +85,8 @@
         setText($('lock-label'), 'Lock · ' + (t.ahead ? 'Ahead' : 'Behind') + (t.visible ? '' : ' · Blocked'));
 
         const trend = $('lock-trend');
-        trend.className = 'trend ' + (t.closing ? 'closing' : 'opening');
+        const trendClass = 'trend ' + (t.closing ? 'closing' : 'opening');
+        if (trend.className !== trendClass) trend.className = trendClass;
         setText(trend, (t.closing ? '▲ Closing ' : '▼ Opening ') + t.closingVal + ' ' + t.closingUnit);
     }
 
@@ -126,7 +131,7 @@
         ctx.translate(x, y);
         ctx.rotate(angle);
         ctx.shadowColor = color;
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 8;
         ctx.fillStyle = color;
         rrect(-widPx / 2, -lenPx / 2, widPx, lenPx, widPx * 0.35);
         ctx.fill();
@@ -137,7 +142,15 @@
         ctx.restore();
     }
 
+    let lastDrawKey = '';
+
     function drawTracker(t, blocked) {
+        // Skip the redraw when nothing visible changed (values rounded to what a pixel can show)
+        const key = [t.l.toFixed(1), t.f.toFixed(1), t.rh.toFixed(0), t.myLen.toFixed(1), t.tLen.toFixed(1),
+            t.range, t.rangeLabel, blocked ? 1 : 0, accent].join('|');
+        if (key === lastDrawKey) return;
+        lastDrawKey = key;
+
         const W = canvas.width;
         const H = canvas.height;
         const cx = W / 2;
@@ -207,7 +220,7 @@
             ctx.arc(cx + x, cy + y, 8, 0, Math.PI * 2);
             ctx.fillStyle = color;
             ctx.shadowColor = color;
-            ctx.shadowBlur = 14;
+            ctx.shadowBlur = 8;
             ctx.fill();
             ctx.shadowBlur = 0;
         } else {
@@ -274,13 +287,37 @@
         setTracker(d.tracker, d.target);
     }
 
+    // Updates can arrive faster than the screen refreshes: keep only the newest and render it once per frame
+    let pending = null;
+    let rafId = 0;
+    let lastClock = 0;
+
+    function flush() {
+        rafId = 0;
+        const d = pending;
+        pending = null;
+        if (!d) return;
+        update(d);
+        const now = performance.now();
+        if (now - lastClock >= 250) {
+            lastClock = now;
+            tickClock();
+        }
+    }
+
     window.addEventListener('message', (event) => {
         const d = event.data;
         if (!d || !d.type) return;
 
-        if (d.type === 'update') update(d);
-        else if (d.type === 'hide') setVisible(false);
-        else if (d.type === 'toast') toast(d.text);
+        if (d.type === 'update') {
+            pending = d;
+            if (!rafId) rafId = requestAnimationFrame(flush);
+        } else if (d.type === 'hide') {
+            pending = null;
+            setVisible(false);
+        } else if (d.type === 'toast') {
+            toast(d.text);
+        }
     });
 
     // Let the game script know the overlay page loaded (it prints this in the F8 console)
@@ -292,9 +329,8 @@
         });
     } catch (e) { /* ignore */ }
 
-    // Keep the timecode and timestamp ticking
+    // (the timecode and timestamp are refreshed from flush() while the HUD is visible, no idle timer needed)
     tickClock();
-    setInterval(tickClock, 250);
 
     // If updates stop (resource stopped, left the car, etc.) fade the HUD out
     setInterval(() => {

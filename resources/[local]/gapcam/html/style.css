@@ -44,12 +44,20 @@ html, body {
     position: fixed;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.25s ease;
+    visibility: hidden;   /* fully hidden = the browser skips painting it */
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
     pointer-events: none;
 }
 
 #root.visible {
     opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0s;
+}
+
+/* no idle animations while the overlay is hidden */
+#root:not(.visible) * {
+    animation-play-state: paused !important;
 }
 
 .hud {
