@@ -1,6 +1,6 @@
 local config = {
-    orbitRadius = 0.32,    -- distance from the head centre, in metres
-    orbitUp = 0.08,        -- height above the head bone, in metres
+    orbitRadius = 0.22,    -- distance from the head centre, in metres
+    orbitUp = 0.04,        -- height above the head bone, in metres
     orbitPeriodMs = 10000,  -- time for one full lap
     orbitDirection = 1,    -- 1 = counter-clockwise from above, -1 = clockwise
     bobAmplitude = 0.015,
