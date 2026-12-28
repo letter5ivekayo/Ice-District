@@ -1,0 +1,1054 @@
+<!doctype html><html lang=en class="nw-closed" style="background:transparent!important"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="frame-src 'none';"><meta name=viewport content="width=device-width,initial-scale=1"><title>NULLWIRE // Astro RP</title>
+<style>/* NULLWIRE - trading terminal */
+:root{--accent:#7F35F3;--ink:#f5f3fa;--muted:#a9a4b5;--surface:#17151f;--line:#ffffff12}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font:15px/1.45 'Segoe UI',Arial,sans-serif}
+body[hidden],[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #b992ff;outline-offset:2px}
+button,input,textarea,select{transition:background .15s,border-color .15s,box-shadow .15s}
+.device{position:absolute;inset:5vh 5.5vw;margin:auto;max-width:1560px;border:1px solid #6a6877;border-radius:19px;padding:17px 11px 23px;background:linear-gradient(132deg,#52505a,#1b1a20 11%,#0b0b0f 70%,#39363d);box-shadow:0 25px 90px #000b,inset 0 0 0 3px #111116}
+.device:before{content:'';position:absolute;top:5px;left:50%;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#637398,#1b202e 45%,#000);box-shadow:0 0 0 1px #000,0 0 0 2px #47444e,14px 0 0 -2px #a1e2bb}
+.device:after{content:'NULLWIRE';position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font:bold 9px Arial;letter-spacing:4px;color:#92909b}
+.screen{height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #050506;border-radius:7px;background:#0d0c12;box-shadow:inset 0 0 2px #000}
+.glass{pointer-events:none;position:absolute;inset:17px 11px 23px;border-radius:7px;background:linear-gradient(119deg,#ffffff02,transparent 14%,#ffffff04 33%,transparent 33.2%);box-shadow:inset 0 0 20px #0003}
+header{display:flex;align-items:center;gap:18px;background:#15141b;border-bottom:1px solid var(--line);height:52px;padding:0 18px;flex:none}
+header strong{display:flex;align-items:center;gap:8px;white-space:nowrap;font:900 italic 21px/1 Arial;letter-spacing:-1.1px}
+.brandMark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#7F35F3;color:#fff;font:900 19px/1 Arial;box-shadow:0 0 18px #7f35f34d}
+.address{display:flex;align-items:center;gap:10px;flex:1;margin:0 auto;max-width:510px;padding:8px 13px;border-radius:6px;background:#0b0a10;box-shadow:inset 0 0 0 1px #ffffff12;font:12px Consolas,monospace;color:#b8b3c2;overflow:hidden;white-space:nowrap}
+.address .dot{color:#b894ff;font-size:10px}.address .route{color:#aaa5b4;text-overflow:ellipsis;overflow:hidden}
+header small{white-space:nowrap;color:#c3b0e7;font:11px Consolas,monospace}#statusText{color:#d6bfff}#statusText:before{content:'';display:inline-block;width:6px;height:6px;margin-right:6px;background:#b58aff;box-shadow:0 0 9px #7F35F3;border-radius:50%;vertical-align:1px}
+#quit{font:23px Arial;padding:4px 9px;border-radius:5px;color:#d8d5e1}#quit:hover{background:#ff517226;color:#ffb9c8}
+#notice:empty{display:none}#notice{padding:8px 18px;color:#e1c8ff;background:#261a3c;border-bottom:1px solid #7f35f340;font-size:13px}main{flex:1;min-height:0;display:flex;flex-direction:column}
+#gate{flex:1;min-height:0;overflow:auto}
+#gate article{display:grid;grid-template-columns:54% 46%;min-height:100%;align-items:stretch}
+.artbox{position:relative;overflow:hidden;min-height:300px;background:#120d1c;border-right:1px solid #ffffff12}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.artbox:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0705111a 0 1px,transparent 1px 4px);box-shadow:inset 0 0 85px #080611;pointer-events:none}
+.corner{position:absolute;bottom:5%;left:6%;color:#c5a5ff;font:11px Consolas,monospace;z-index:1}
+.login{margin:auto;width:min(80%,410px);padding:30px 0}
+em{font:600 11px Consolas,monospace;letter-spacing:1px;text-transform:uppercase;font-style:normal;color:#c49eff}
+.login em{display:block;margin-bottom:18px}
+h1,h2,p{margin:0}
+.login h1{font:900 clamp(44px,5vw,76px)/.96 'Segoe UI',Arial,sans-serif;letter-spacing:-.075em;margin-bottom:32px}
+.login h1 b{color:#a97aff;text-shadow:0 0 36px #7f35f344}
+label{display:block;color:#d5cfe0;font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:.4px;margin:14px 0 8px}
+.field{display:flex;align-items:center;gap:10px;margin:8px 0 14px;border:1px solid #42384f;background:#17141f;border-radius:9px;padding:12px 15px}
+.field b{color:#ad80ff}.field:focus-within{border-color:#7F35F3;box-shadow:0 0 0 3px #7f35f322}
+.field input{min-width:0;flex:1;background:none;border:0;outline:0;padding:4px 0}.field input:focus-visible{outline:none}#reveal{font-size:12px;color:#bbb1c9}#err,.msg{color:#ffb5c6;margin:12px 0;min-height:18px;font-size:13px}
+.cta,#post,.compose button{background:#7F35F3;color:white;padding:12px 18px;border-radius:7px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px #7f35f326}
+.cta:hover,#post:hover,.compose button:hover{background:#934dfb;box-shadow:0 4px 20px #7f35f344}#auth .cta{width:100%;padding:14px}
+#portal{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.rail{display:flex;flex-direction:column;min-height:0;background:#13121a;border-right:1px solid var(--line);padding:20px 12px;overflow:auto}
+.railLabel{font:10px Consolas,monospace;text-transform:uppercase;letter-spacing:1.8px;color:#928ba2;margin:0 12px 10px}
+.strip{display:grid;gap:3px}
+.strip button,.account button{padding:11px 12px;color:#b8b0c6;text-align:left;border-radius:7px;font-size:14px;font-weight:500}
+.strip button{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.strip button:before{content:attr(data-icon);font:20px Arial;line-height:1;width:24px;text-align:center;color:#b29bdc}
+.strip button:hover,.account button:hover{background:#ffffff0b;color:white}
+.strip .on{background:linear-gradient(90deg,#7f35f33d,#7f35f31c);color:white;box-shadow:inset 3px 0 #7F35F3}
+.strip .on:before{color:#d4b9ff}
+.strip button:nth-child(4),.strip button:nth-child(7){margin-top:12px}
+.account{margin-top:auto;border-top:1px solid var(--line);padding:12px 0 0;display:grid;gap:4px}
+#handle{display:block;overflow-wrap:anywhere;color:#eadbff;font:600 13px Consolas,monospace;background:#7f35f314;border:1px solid #7f35f335;padding:13px 10px}
+#handle:before{content:'IDENTITY';display:block;color:#a7a0b6;font:10px Consolas,monospace;letter-spacing:1.4px;margin-bottom:7px}
+#handle:after{content:'Change alias';display:block;color:#b999f7;font:12px 'Segoe UI',Arial;margin-top:7px}
+.workspace{padding:25px 30px;min-width:0;overflow:auto;background:radial-gradient(ellipse at 95% 0,#27164244,transparent 53%),#0d0c12}
+.mast{position:relative;isolation:isolate;overflow:hidden;min-height:142px;border:1px solid #ffffff12;border-radius:12px;background:linear-gradient(90deg,#191522,#24183a);display:flex;flex-direction:column;justify-content:center;padding:22px 24px;margin-bottom:21px}
+.mast canvas{left:auto;width:54%;z-index:-2;opacity:.73}
+.mast:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#191522 0%,#191522 29%,#191522b0 57%,transparent 85%);z-index:-1}
+.mast em{font-size:11px;letter-spacing:1.1px;max-width:68%;color:#d0b4ff}
+.mast h1{font:800 clamp(30px,3.4vw,51px)/1.03 'Segoe UI',Arial,sans-serif;letter-spacing:-.055em;max-width:76%;margin:10px 0 0}
+.tools{display:flex;align-items:center;gap:14px;margin-bottom:19px}
+.searchWrap{position:relative;flex:1;display:flex;align-items:center;min-width:0}
+.searchWrap:before{content:'';width:11px;height:11px;position:absolute;left:14px;border:1.5px solid #9b91ae;border-radius:50%;top:13px;box-shadow:5px 5px 0 -4px #9b91ae;pointer-events:none}
+#search{flex:1;min-width:0;width:100%;padding:11px 16px 11px 37px;border:1px solid #302a3c;border-radius:8px;background:#18151f;color:white}
+#search::placeholder{color:#928b9e}
+#post{margin-left:auto;flex:none}
+#feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#feed>button,.marketCard{min-width:0;text-align:left;background:#17151f;border:1px solid #ffffff13;border-radius:11px;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+#feed>button:hover,.marketCard:hover{border-color:#7f35f37d;background:#1e1929}
+#feed strong{font-size:19px;letter-spacing:-.45px;line-height:1.25}
+#feed span{font-size:14px;color:#b8b0c6;line-height:1.45;overflow-wrap:anywhere}
+#feed.market{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.marketCard{padding:0;gap:0;position:relative}
+.marketMain{width:100%;display:grid;grid-template-columns:75px minmax(0,1fr);align-items:center;gap:15px;min-height:111px;padding:16px;text-align:left}
+.itemArt{width:75px;height:75px;overflow:hidden;display:grid;place-items:center;border:1px solid #7f35f32b;border-radius:9px;background:radial-gradient(ellipse,#38245a,#1d172b 70%);flex:none}
+.itemArt img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
+.itemFallback{display:grid;place-items:center;width:100%;height:100%;font:25px Consolas,monospace;color:#c19aff}
+.marketInfo{min-width:0;display:flex;flex-direction:column;gap:5px}
+.marketInfo em{font-size:10px}
+.marketInfo strong{display:block;overflow-wrap:anywhere}
+.marketInfo .desc{color:#a9a2b7;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.marketFoot{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#100e17b0;border-top:1px solid #ffffff0f;padding:12px 15px}
+.profileLink{color:#d0b1ff!important;cursor:pointer;font:600 12px Consolas,monospace;text-decoration:underline;text-decoration-color:#a97dff70;text-underline-offset:3px;overflow-wrap:anywhere;text-align:left}
+.profileLink:hover{text-decoration-color:white;color:white!important}
+.marketFoot .view{font-size:12px;color:#d6c6f0;white-space:nowrap}
+.marketFoot .view:hover{color:white}
+.empty{grid-column:1/-1;padding:34px 18px;color:#b1a9c2;text-align:center;border:1px dashed #4a365f;border-radius:10px;background:#15131c}
+.empty strong{display:block;color:#f2edfa;margin-bottom:8px}
+.visual{height:135px;width:calc(100% + 36px);margin:-18px -18px 4px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#593499,#25183a 75%);overflow:hidden}
+.visual svg{position:absolute;width:80%;height:90%;filter:drop-shadow(0 8px 11px #0009)}
+.tag{font:11px Consolas,monospace;letter-spacing:1px;color:#ba93fe;margin-top:auto;border-top:1px solid #ffffff12;padding-top:13px}
+#feed.chat{display:flex;flex-direction:column;gap:0;background:#15131e;border:1px solid #ffffff16;border-radius:12px;padding:16px}
+.history{height:clamp(170px,29vh,400px);overflow:auto;padding:5px 0;margin:8px 0 12px;overflow-wrap:anywhere}
+.history p{position:relative;padding:14px 14px 14px 49px;border-bottom:1px solid #ffffff0d;white-space:pre-wrap;line-height:1.5;color:#e4e0ee;margin:0;font-size:14px}
+.history p:before{content:'';position:absolute;left:7px;top:15px;width:30px;height:30px;background:radial-gradient(circle at 48% 35%,#e7dcff 0 2px,transparent 3px),radial-gradient(ellipse at center,#9056ec 0 22%,transparent 23%),#382750;border:1px solid #7f35f352;border-radius:9px}
+.history b{font:600 13px Consolas,monospace;color:#c4a1ff}
+.history time{font:11px Consolas,monospace;color:#8e879d;margin-left:8px}
+.history .respond{float:right;line-height:1.2;padding:5px 9px;margin-left:5px;background:#252031;border:1px solid #ffffff13;color:#c9b7e5;border-radius:5px;font-size:12px}
+.history .respond:hover{background:#7F35F3;color:white}
+.history .respond.erase{color:#ffb8c8}.history .respond.erase:hover{background:#70293d}
+.quoted{display:block;border-left:3px solid #7F35F3;background:#7f35f317;padding:9px 11px;margin:8px 0;border-radius:0 5px 5px 0;color:#d9c8f2;font-size:12px;overflow-wrap:anywhere}
+.quoted button{float:right;color:#eee0ff;font-size:12px}
+.history .addressed{background:#7f35f315;border-left:2px solid #ac7cff}
+.compose{display:flex;align-items:center;gap:10px}
+.compose input{width:100%;min-width:0;flex:1;background:#0e0c14;border:1px solid #ffffff1d;border-radius:8px;padding:11px 14px}
+dialog{color:var(--ink);background:#1a1724;border:1px solid #5a4375;border-radius:14px;padding:25px;width:min(560px,86vw);max-height:77vh;overflow:auto;box-shadow:0 25px 100px #000b;overflow-wrap:anywhere}
+dialog::backdrop{background:#050309b8}
+dialog .bar{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:17px}
+dialog h2{font-size:23px;line-height:1.2;letter-spacing:-.5px}
+dialog .bar button{font-size:22px;color:#c2b3d8;padding:4px 8px;border-radius:5px}
+dialog .bar button:hover{background:#ffffff12}
+#content>p{white-space:pre-wrap;color:#d7d1e1;margin:14px 0;line-height:1.65}
+#content .cta{margin:8px 8px 0 0;white-space:normal}
+#content input:not(.compose input),#content select,#content textarea{width:100%;display:block;margin:7px 0 0;border:1px solid #41354f;background:#0f0d17;padding:11px;border-radius:7px}
+#content select[size]{padding:5px}#content select[size] option{padding:7px 8px}#content select[size] option:checked{background:#7F35F3;color:white}
+#content label span{color:#d7cedf}#content small{color:#b3a9c1}
+#content .eraseListing{background:#56283c;color:#ffc5d1;border:1px solid #a44d67;border-radius:6px;padding:10px 13px;margin:12px 12px 0 0}#content .eraseListing:hover{background:#723048}
+#userProfile{width:min(620px,87vw);background:radial-gradient(ellipse at 100% 0,#38205577,transparent 60%),#171420}
+#profileTitle{font:700 22px Consolas,monospace;color:#dfccff}
+#profileCount{color:#bbb0cf}
+#profileRows .listingRow{width:100%;display:grid;gap:7px;text-align:left;padding:14px;margin-top:10px;background:#0f0d16;border:1px solid #ffffff18;border-left:3px solid #7F35F3;border-radius:6px}
+#profileRows .listingRow:hover{border-color:#7F35F3;background:#231737}
+#profileRows .listingRow strong{font-size:16px}#profileRows .listingRow span{font-size:13px;color:#b9afc9}
+#ping{position:fixed;right:9vw;top:13vh;z-index:50;padding:14px 18px;border-radius:8px;background:#7F35F3;color:#fff;box-shadow:0 8px 24px #0008;font-weight:600}
+footer{display:flex;align-items:center;justify-content:space-between;background:#13121a;border-top:1px solid #ffffff12;color:#9b94a9;padding:8px 18px;flex:none;font:10px Consolas,monospace;letter-spacing:1px}
+::-webkit-scrollbar{width:6px;height:5px}::-webkit-scrollbar-thumb{background:#453555;border-radius:6px}
+@media(max-height:800px){.device{inset:3.5vh 4vw}.workspace{padding:17px 23px}.rail{padding:13px 9px}.strip button,.account button{padding:8px 10px}.strip button:nth-child(4),.strip button:nth-child(7){margin-top:7px}.mast{min-height:115px;padding:17px 20px;margin-bottom:15px}.mast h1{font-size:36px}.marketMain{min-height:93px}.itemArt{width:65px;height:65px}.marketMain{grid-template-columns:65px 1fr}.marketFoot{padding:9px 14px}}
+@media(max-width:1120px){#portal{grid-template-columns:178px 1fr}.workspace{padding:18px}.marketMain{grid-template-columns:59px 1fr;gap:10px;padding:12px}.itemArt{width:59px;height:59px}.marketFoot{padding:10px}.strip button{gap:7px}.strip button:before{width:19px}#feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.device{inset:2vh 2vw}#portal{grid-template-columns:150px 1fr}.workspace{padding:13px}#feed.market{grid-template-columns:1fr}.address{display:none}header strong{margin-right:auto}.strip button,.account button{font-size:12px}.strip button:before{font-size:15px;width:15px}.mast h1{font-size:31px}#gate article{grid-template-columns:1fr}.artbox{min-height:160px}.login{padding:20px}.login h1{font-size:38px;margin-bottom:16px}}
+.history p.chatEmpty{padding:20px;text-align:center;color:#a9a4b5}.history p.chatEmpty:before{display:none}
+/* NUI must never paint an opaque viewport while closed. Limit dark controls to the visible laptop. */
+html,body{background-color:transparent!important;background-image:none!important;margin:0}
+html.nw-closed{opacity:0!important;pointer-events:none!important}
+body[hidden]{display:none!important}
+.screen,dialog{color-scheme:dark}
+
+.intelMeta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.intelMeta>div{background:#0f0d17;border:1px solid #7f35f33a;border-radius:8px;padding:13px}
+.intelMeta small{display:block;font-size:11px;color:#b6aac9;text-transform:uppercase;letter-spacing:1px}
+.intelMeta strong{display:block;font-size:17px;color:#f4ecff;margin-top:4px}
+.intelSection{margin:15px 0;border-bottom:1px solid #ffffff13;padding-bottom:14px}
+.intelSection p{white-space:pre-wrap;line-height:1.55;color:#e1d9ec;margin:6px 0 0;overflow-wrap:anywhere}
+.intelActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:15px}
+.intelActions .cta,#content .intelActions .eraseListing{margin:0}
+.secondaryAction{padding:11px 14px;border:1px solid #7f35f36b;border-radius:6px;background:#7f35f31c;color:#decaff;font-weight:600}
+.secondaryAction:hover{background:#7f35f340;color:white}
+.intelDuo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#content .intelForm{margin-top:4px}#content .intelForm label{font-size:13px;margin:10px 0 0}
+#content .intelForm textarea{resize:vertical;max-height:170px}
+#content .intelForm [name=briefing]{min-height:108px}
+#content .intelForm button:disabled{opacity:.5}
+
+/* NULLWIRE // darknet directory */
+:root{--accent:#7F35F3;--ink:#f0edf4;--muted:#a39bae;--surface:#111015;--line:#28242f}
+.device{inset:5vh 6vw;max-width:1540px;border:1px solid #62606a;border-radius:17px;padding:19px 12px 25px;background:linear-gradient(125deg,#53515a 0%,#242228 8%,#0c0c0f 48%,#18171c 92%,#443e48);box-shadow:0 24px 75px #0009,inset 0 0 0 3px #17161b}
+.device:after{letter-spacing:5px;color:#74717c;font-size:8px;bottom:6px}.glass{inset:19px 12px 25px;background:linear-gradient(125deg,#ffffff03,transparent 20%,#ffffff02 30%,transparent 30.2%);box-shadow:inset 0 0 20px #0004}
+.screen{border-radius:5px;background:#0c0b0e;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.5}
+header{height:46px;gap:16px;padding:0 16px;background:#131116;border-color:#33283e}header strong{font:800 18px/1 Consolas,monospace;letter-spacing:1px}.brandMark{height:24px;width:24px;border-radius:2px;background:#21152e;color:#d5b8ff;border:1px solid #7f35f3;box-shadow:none;font:700 17px/1 Consolas,monospace;transform:skewX(-5deg)}
+.address{max-width:none;background:#08070a;border:1px solid #2e2736;box-shadow:none;border-radius:3px;font-size:11px;padding:6px 10px;color:#a59bad;letter-spacing:.1px}.address .dot{color:#a77bff;font-size:9px}.address .route{color:#c1b7ca}#statusText{color:#cdaaff;font-size:10px;letter-spacing:1px}#statusText:before{border-radius:0;width:5px;height:5px;box-shadow:0 0 7px #7f35f3}#quit{border:1px solid #342e3e;border-radius:3px;font:18px/1 Consolas;padding:4px 8px}
+#notice{background:#20142d;border-color:#503278;color:#e4cfff;font:12px Consolas,monospace}
+#gate article{grid-template-columns:1fr minmax(330px,43%);background:#0c0b0f}.artbox{background:#0c0711;border-right:1px solid #44305c}.artbox:after{background:repeating-linear-gradient(0deg,#09050d38 0 1px,transparent 1px 4px);box-shadow:inset 0 0 90px #08050b}.corner{bottom:5%;left:5%;display:block;font-size:10px;letter-spacing:1.4px;color:#bf9eef}
+.login{width:min(83%,430px);padding:35px 0}.login em{font:11px Consolas,monospace;letter-spacing:1.6px;color:#c4a4f1;margin-bottom:22px}.login h1{font:800 clamp(34px,4.1vw,66px)/.98 Consolas,'Courier New',monospace;letter-spacing:-.075em;color:#f0edf3;margin-bottom:33px}.login h1 b{color:#ad80f7;text-shadow:1px 0 #7f35f3}.login .field{border:1px solid #483858;border-radius:2px;background:#0a090d;padding:12px;margin:9px 0 13px}.login label{font:11px Consolas,monospace;letter-spacing:1.3px;color:#b8a8c9;margin-bottom:8px}.field b{color:#b78bff;font-weight:normal}.field input{font:14px Consolas,monospace;color:white}#reveal{font:10px Consolas,monospace;color:#c9addf;text-transform:uppercase}
+.cta,#post,.compose button{font:600 12px Consolas,monospace;border-radius:2px;background:#7F35F3;border:1px solid #9a61f9;color:#fff;box-shadow:none;padding:11px 13px}.cta:hover,#post:hover,.compose button:hover{background:#934cf8;box-shadow:0 0 0 1px #b58fff}#auth .cta{padding:13px;letter-spacing:1px;text-transform:uppercase}em{font:600 10px Consolas,monospace;letter-spacing:1.1px;color:#b995f3}
+#portal{grid-template-columns:204px minmax(0,1fr)}.rail{background:#100e14;border-color:#302737;padding:20px 12px 12px}.railLabel{font:10px Consolas,monospace;letter-spacing:1.5px;color:#9584aa;padding-bottom:10px;margin:0 6px 3px;border-bottom:1px solid #2b2434}.strip{gap:2px}.strip button,.account button{border-radius:1px;padding:10px 8px;font:13px Consolas,monospace;color:#bdb4c8;border:1px solid transparent}.strip button:before{content:'>';font:13px Consolas,monospace;width:12px;color:#6e597f;text-align:center;line-height:1}.strip button:hover,.account button:hover{background:#201829;border-color:#352743}.strip .on{background:#251734;color:#f0e6ff;border-color:#543276;box-shadow:inset 2px 0 #7f35f3}.strip .on:before{content:'>';color:#bd8aff}.strip button:nth-child(4),.strip button:nth-child(7){margin-top:11px}.account{border-top:1px solid #32283e;padding-top:11px}#handle{border:1px solid #453057;background:#18111f;border-radius:2px;padding:11px 8px;font:600 12px Consolas,monospace}#handle:before{content:'CURRENT ALIAS';font-size:9px;color:#9a85b0;letter-spacing:1px}#handle:after{font:11px Consolas,monospace;color:#c5a3ef}#lock{color:#a79cb7}
+.workspace{background:#0d0c10;padding:20px 25px;scrollbar-color:#513670 #101015}.mast{min-height:111px;padding:18px 19px;border-radius:2px;border-color:#3b2b49;margin-bottom:14px;background:#15101b;isolation:isolate}.mast canvas{width:50%;opacity:.48;z-index:-2}.mast:before{background:linear-gradient(90deg,#15101b 0%,#15101b 45%,#15101b7d 77%,transparent);z-index:-1}.mast em{color:#ab8cce;font:10px Consolas,monospace;letter-spacing:1.4px}.mast h1{font:700 clamp(26px,3vw,43px)/1.06 Consolas,monospace;letter-spacing:-1.5px;color:#f4f0f8;margin-top:8px}.tools{gap:8px;margin-bottom:12px}#search{background:#0a090d;border-color:#3a3045;border-radius:2px;font:12px Consolas,monospace;padding:11px 12px 11px 36px;box-shadow:none}#search::placeholder{color:#8e849d}#post{font-size:12px;letter-spacing:.1px}
+#feed{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}#feed>button,.marketCard{background:#141117;border:1px solid #33283f;border-radius:2px;padding:14px;gap:8px;box-shadow:none}#feed>button:hover,.marketCard:hover{background:#1a1323;border-color:#7753ad}#feed strong{font:700 16px/1.35 Consolas,monospace;letter-spacing:-.25px;color:#f0eaf5;overflow-wrap:anywhere}#feed span{font:12px/1.45 'Segoe UI',Arial,sans-serif;color:#bfb5cb}
+#feed.market{display:block;border:1px solid #372a43;background:#100d14;gap:0}.marketHeader{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,38%);padding:9px 14px;background:#1c1526;color:#bfa9d7;font:10px Consolas,monospace;letter-spacing:.9px;border-bottom:1px solid #4b365d}.marketHeader>div{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:10px}.marketHeader span{font:inherit!important;color:inherit!important}
+.marketCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,38%);align-items:stretch;padding:0;gap:0;border:0;border-bottom:1px solid #2c2433;background:#110f15}.marketCard:last-child{border-bottom:0}.marketCard:nth-child(odd){background:#141019}.marketCard:hover{background:#1c1526;box-shadow:inset 2px 0 #7f35f3}.marketMain{grid-template-columns:54px minmax(0,1fr);gap:12px;min-height:80px;padding:11px 14px}.itemArt{height:54px;width:54px;border:1px solid #392c49;border-radius:2px;background:#1a1324}.itemArt img{width:90%;height:90%}.marketInfo{gap:2px}.marketInfo strong{font:700 15px/1.35 Consolas,monospace!important}.marketInfo em{font-size:9px;color:#bd9be9;letter-spacing:.7px}.marketInfo .desc{color:#a79bb6;font:12px/1.3 'Segoe UI',Arial,sans-serif;-webkit-line-clamp:2}.marketFoot{display:grid;grid-template-columns:minmax(0,1fr) 105px;align-items:center;justify-content:normal;gap:10px;padding:9px 14px 9px 0;background:transparent;border:0}.profileLink,.marketFoot .profileLink{font:12px/1.45 Consolas,monospace;color:#cbb0fb!important;text-decoration-color:#72548d;text-underline-offset:3px}.marketFoot .view{font:11px Consolas,monospace;color:#d0b5f7;border:1px solid #65478a;background:#211830;border-radius:2px;padding:8px 6px;text-align:center;white-space:normal}.marketFoot .view:hover{background:#7f35f3;color:#fff;border-color:#b78aff}.empty{padding:30px 18px;background:#110f15;border:0;border-radius:0;text-align:left;font:12px Consolas,monospace;color:#af9fbd}#feed:not(.market) .empty{border:1px dashed #42304f}.empty strong{font-size:14px!important}
+.visual{height:107px;width:calc(100% + 28px);margin:-14px -14px 4px;background:repeating-linear-gradient(0deg,#100b18 0 2px,#17101f 2px 4px);border-bottom:1px solid #49345d}.visual svg{width:74%;height:92%;filter:drop-shadow(0 3px 12px #7f35f333)}.tag{font-size:10px;padding-top:9px;color:#bfa1ed;border-color:#352a3f}
+#feed.chat{border-radius:2px;background:#0d0c11;padding:13px;border-color:#3c2c4c}#feed.chat>em{border-bottom:1px solid #3b2a49;padding:7px 5px 12px;color:#bca6db}.history{height:clamp(210px,38vh,490px);margin:5px 0 9px;padding:0;scrollbar-color:#4a3264 #100e15}.history p{font:13px/1.6 Consolas,monospace;padding:11px 8px 11px 12px;border-left:2px solid #2b2137;border-bottom:1px solid #271f30;color:#e6e0ed;margin:0}.history p:nth-child(even){background:#14101b}.history p:before{display:none}.history b{font-size:12px;color:#c6a2fd}.history time{font-size:10px;color:#9d8bb3}.history .respond{border-radius:2px;background:#1c1526;border-color:#49345c;color:#c9b0ed;font:11px Consolas,monospace;padding:5px 8px}.history .respond.erase{color:#ffc0ca}.history .addressed{background:#20152e!important;border-left-color:#7f35f3}.quoted{border-radius:0;background:#1c1328;border-left:2px solid #7f35f3;color:#c4b1dd;font:12px Consolas,monospace}.compose input{border-radius:2px;border-color:#48345d;background:#08070a;font:13px Consolas,monospace}.compose button{align-self:stretch}
+dialog{font:13px/1.6 Consolas,monospace;background:#141018;border:1px solid #67438e;border-radius:3px;box-shadow:0 16px 55px #000a;padding:20px;color:#f0edf4}dialog::backdrop{background:#08060cb5}dialog .bar{border-bottom:1px solid #3a2b49;padding-bottom:12px;margin-bottom:13px}dialog h2{font:700 21px/1.2 Consolas,monospace;letter-spacing:-.6px}dialog .bar button{border:1px solid #473659;border-radius:2px;font:17px/1 Consolas,monospace;color:#c6ace9}#content p{color:#ded6e8}#content input:not(.compose input),#content select,#content textarea{border-radius:2px;background:#0b090e;border-color:#4a365d;font:13px/1.5 Consolas,monospace}#content label{font:12px Consolas,monospace;color:#cdbee0}#content .eraseListing,.secondaryAction{border-radius:2px;font:12px Consolas,monospace}#content .intelActions .cta,#content .intelActions .eraseListing{margin:0}.intelMeta>div{border-radius:2px;background:#0d0a12;border-color:#47345b}.intelMeta strong{font:700 15px Consolas,monospace}#userProfile{background:#141018;border-color:#67438e}#profileRows .listingRow{background:#100d15;border-radius:2px;border-color:#3c2b4c;border-left-color:#7f35f3}#ping{border-radius:2px;top:12vh;right:8vw;font:12px Consolas,monospace}footer{background:#151018;border-color:#3e2b50;color:#9886ad;padding:7px 16px;font:10px Consolas,monospace;letter-spacing:.6px}footer small{font:inherit}::-webkit-scrollbar-thumb{background:#4e3563;border-radius:0}
+@media(max-height:800px){.device{inset:3.5vh 4vw}.workspace{padding:15px 20px}.rail{padding:13px 10px}.strip button,.account button{padding:8px}.mast{min-height:96px;padding:14px 16px}.mast h1{font-size:34px}.marketMain{min-height:72px}.history{height:clamp(165px,35vh,360px)}}
+@media(max-width:1120px){#portal{grid-template-columns:164px minmax(0,1fr)}.workspace{padding:16px}.rail{padding-left:8px;padding-right:8px}.strip button,.account button{font-size:12px;gap:6px}#feed{grid-template-columns:repeat(2,minmax(0,1fr))}.marketHeader,.marketCard{grid-template-columns:minmax(0,1fr) minmax(200px,40%)}.marketHeader>div,.marketFoot{grid-template-columns:minmax(0,1fr) 77px;gap:6px}.marketMain{padding:10px;grid-template-columns:45px minmax(0,1fr);gap:8px}.itemArt{height:45px;width:45px}.marketFoot{padding-right:9px}.marketFoot .view{font-size:10px}.marketFoot .profileLink{font-size:11px}}
+@media(max-width:850px){.device{inset:2vh 2vw}#portal{grid-template-columns:140px minmax(0,1fr)}.workspace{padding:10px}.marketHeader{display:none}.marketCard{grid-template-columns:1fr}.marketFoot{border-top:1px solid #2c2433;padding:8px 10px;grid-template-columns:minmax(0,1fr) 100px}.itemArt{height:48px;width:48px}.mast h1{font-size:27px}.mast{min-height:86px}.strip button{gap:5px}#gate article{grid-template-columns:1fr}.artbox{min-height:160px}.login h1{font-size:35px;margin-bottom:15px}.login{padding:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Keep the game viewport genuinely transparent when the UI is closed. */
+html,body{background-color:transparent!important;background-image:none!important;margin:0}html.nw-closed{opacity:0!important;pointer-events:none!important}body[hidden]{display:none!important}
+
+
+/* NULLWIRE — stronger ultraviolet identity, confined to laptop and dialogs */
+.device{border-color:#716080;box-shadow:0 24px 75px #0009,inset 0 0 0 3px #17161b,0 0 22px #7f35f326}
+.screen{border-color:#48305f}
+header{background:linear-gradient(90deg,#241236,#181021 60%,#150e1d);border-bottom:2px solid #7F35F3}
+.brandMark{background:#7F35F3;border-color:#b894ff;color:white;box-shadow:0 0 12px #7f35f38c}
+.address{background:#10091b;border-color:#684197}.address .dot{color:#c6a0ff;text-shadow:0 0 9px #7f35f3}
+#statusText{color:#e0bfff}#statusText:before{background:#b97cff;box-shadow:0 0 10px #7F35F3}
+#quit{border-color:#67418b;color:#e8d9ff}
+#gate article{background:radial-gradient(ellipse at 85% 35%,#25123b 0%,#110b19 56%,#0b090e 100%)}
+.artbox{border-right:2px solid #7F35F3}.artbox:after{box-shadow:inset 0 0 75px #180c2a}.corner{color:#d6baff}.login h1 b{color:#b78aff;text-shadow:0 0 24px #7f35f353}.login .field{border-color:#8852d0;background:#120b1d}.login .field:focus-within{box-shadow:0 0 0 2px #7f35f34d}.login em{color:#d5b4ff}
+.cta,#post,.compose button{background:#7F35F3;border-color:#a66eff;box-shadow:0 0 12px #7f35f333}.cta:hover,#post:hover,.compose button:hover{background:#974cff;box-shadow:0 0 14px #7f35f36b}
+.rail{background:linear-gradient(180deg,#21132e,#140e1c 75%);border-right:1px solid #7F35F3}.railLabel{color:#c5a7f1;border-color:#653b91}.strip button:before{color:#bb8aff}.strip button{color:#d3c5e1}.strip .on{background:linear-gradient(90deg,#7f35f359,#7f35f321);border-color:#9460dc;box-shadow:inset 3px 0 #b78aff,0 0 12px #7f35f322}.strip .on:before{color:#ecd9ff}.strip button:hover,.account button:hover{background:#7f35f326;border-color:#7951aa}.account{border-color:#63408b}#handle{background:#7f35f322;border-color:#8e56d8}#handle:before{color:#c29bf3}#handle:after{color:#d6b7ff}
+.workspace{background:radial-gradient(ellipse at 92% 0%,#2a15444d,transparent 51%),#100c16}.mast{background:linear-gradient(100deg,#30194b,#20102f);border:1px solid #8e50e5;box-shadow:inset 3px 0 #7F35F3,0 0 22px #7f35f31b}.mast:before{background:linear-gradient(90deg,#30194b 0%,#30194bcc 39%,#30194b5c 73%,transparent)}.mast canvas{opacity:.82}.mast em{color:#d4b8ff}.mast h1{color:white}
+#search{border-color:#6c4595;background:#170e22}#search:focus-visible{outline-color:#b983ff}
+#feed>button,.marketCard{border-color:#563778;background:#191020}#feed>button:hover{border-color:#aa76ff;background:#27173a}.marketHeader{background:#361b54;border-color:#9660e8;color:#e1caff}#feed.market{border-color:#7545b2;background:#150e1e}.marketCard{background:#181021;border-bottom-color:#4b2e67}.marketCard:nth-child(odd){background:#20142d}.marketCard:hover{background:#301b45;box-shadow:inset 3px 0 #7F35F3}.itemArt{border-color:#7948b6;background:radial-gradient(ellipse,#3a2159,#21132f 75%)}.marketInfo em{color:#ceabff}.marketFoot .view{background:#7f35f32b;border-color:#9c66f4;color:#e7d2ff}.profileLink,.marketFoot .profileLink{color:#d9baff!important}.empty{background:#191022;color:#c8b4dc}.visual{background:radial-gradient(ellipse,#422273,#21112f 70%);border-color:#7146af}.tag{color:#d5afff;border-color:#56367b}
+#feed.chat{background:#150e1e;border-color:#8050bc}#feed.chat>em{background:#7f35f321;border-bottom-color:#9260de;color:#e1c7ff}.history p{border-left-color:#5b367b;border-bottom-color:#412956}.history p:nth-child(even){background:#21142e}.history b{color:#d6b0ff}.history .respond{background:#382050;border-color:#8152b6;color:#e3c9ff}.history .addressed{background:#321a4f!important;border-left-color:#aa76ff}.quoted{background:#302041;border-color:#a369fa}.compose input{border-color:#8450c2;background:#170d25}
+dialog,#userProfile{background:linear-gradient(145deg,#251436,#180f22 70%);border-color:#9b61f3;box-shadow:0 16px 55px #000a,0 0 20px #7f35f339}dialog .bar{border-color:#8955c4}dialog .bar button{border-color:#8353bb}#content input:not(.compose input),#content select,#content textarea{border-color:#7950af;background:#150e20}.intelMeta>div{background:#211333;border-color:#7e4ebc}.secondaryAction{border-color:#a16df0;background:#7f35f32b}.intelSection{border-color:#56367a}#profileRows .listingRow{background:#1c1129;border-color:#64418f;border-left-color:#a36bff}
+footer{background:#21132d;border-top:1px solid #7F35F3;color:#c4a7e3}
+/* Transparent gameplay viewport remains unchanged. */
+html,body{background-color:transparent!important;background-image:none!important;margin:0}html.nw-closed{opacity:0!important;pointer-events:none!important}body[hidden]{display:none!important}
+
+/* Administrative audit directory */
+#auditNav{border:1px solid #8050ba;color:#e3cdff;background:#7f35f326;font:600 12px Consolas,monospace;padding:11px 9px;border-radius:2px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#auditNav:before{content:'>';color:#b78aff}#auditNav.active{background:#7F35F3;color:#fff;border-color:#bd95ff;box-shadow:0 0 10px #7f35f34d}#auditNav.active:before{color:#fff}
+#feed.auditFeed{display:block;border:1px solid #7a4db3;background:#170e21;overflow:hidden}
+.auditControls{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;background:#28163b;border-bottom:1px solid #7146a5}
+.auditStatus{color:#d8bdf8;font:11px/1.45 Consolas,monospace;overflow-wrap:anywhere}
+.auditFilter{background:#160d20;border:1px solid #8956c8;padding:7px 8px;color:#e8d7ff;font:11px Consolas,monospace;border-radius:2px;max-width:150px}
+.auditList{max-height:48vh;overflow:auto;scrollbar-color:#7f35f3 #160d20}
+.auditTable{width:100%;border-collapse:separate;border-spacing:0;font:12px/1.45 Consolas,monospace;table-layout:fixed;color:#e6d9f5}
+.auditTable th{position:sticky;top:0;background:#30194b;text-align:left;padding:10px 11px;font:10px Consolas,monospace;letter-spacing:.65px;color:#dec3ff;z-index:1;border-bottom:1px solid #8e55d1}
+.auditTable th:nth-child(1){width:115px}.auditTable th:nth-child(2){width:26%}.auditTable th:nth-child(3){width:22%}
+.auditTable td{padding:11px;vertical-align:top;border-bottom:1px solid #40275c;overflow-wrap:anywhere;white-space:pre-wrap}.auditTable tr:nth-child(even) td{background:#20132d}.auditTable tr:hover td{background:#2d1a43}.auditTable td strong{display:block;color:#efe4fa;font:600 12px/1.45 Consolas,monospace!important;letter-spacing:0!important}.auditTable td small{display:block;margin-top:3px;color:#c49dec;font:10px/1.4 Consolas,monospace}.auditTable td.auditEmpty{text-align:center;color:#c5a6e4;padding:28px}
+@media(max-width:1050px){.auditTable{min-width:570px}.auditTable th:nth-child(1){width:94px}.auditTable td,.auditTable th{padding:8px}.auditControls{flex-wrap:wrap}.auditStatus{flex:1;min-width:140px}}
+/* Heist store directory */
+#feed.storeFeed{display:block}.storeToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#2a1640;border:1px solid #7c4bb6;color:#dfc9ff;margin-bottom:10px;font:11px Consolas,monospace}.storeToolbar button{font:11px Consolas,monospace;color:#e3c6ff;border:1px solid #9b62ed;padding:6px 10px;background:#7f35f32b}
+.bundleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.bundleCard{display:flex;flex-direction:column;background:#1b1027;border:1px solid #7142aa;border-top:2px solid #7f35f3;min-width:0;box-shadow:0 0 14px #7f35f313}.bundleCard.unavailable{opacity:.8;border-top-color:#a99ab5}.bundleHead{padding:15px 13px;border-bottom:1px solid #543473;background:linear-gradient(120deg,#35204c,#1e122a)}.bundleHead em{color:#cfaaff}.bundleHead h2{font:700 19px/1.2 Consolas,monospace;margin:7px 0;color:#f5edff;overflow-wrap:anywhere}.bundleHead p{font:12px/1.45 'Segoe UI',Arial,sans-serif;color:#c9b7df;overflow-wrap:anywhere}
+.bundleItems{padding:8px 12px;display:grid;gap:6px}.bundleCard .bundleItems{flex:1;align-content:start}.bundleItem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #4b2e66}.bundleItem:last-child{border-bottom:0}.bundleItem .itemArt{width:34px;height:34px}.bundleItem span{font:12px Consolas,monospace!important;color:#e0cef9!important;overflow-wrap:anywhere}.bundleItem strong{font:600 12px Consolas,monospace!important;color:#dcadff!important}.bundleFoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#21132f;border-top:1px solid #7043a7;padding:11px 12px}.bundleFoot strong{display:block;font:700 21px Consolas,monospace!important;color:#d9b4ff!important}.bundleFoot small{display:block;color:#ba9cdd;font:10px Consolas,monospace}.bundleButtons{display:flex;gap:6px;flex-wrap:wrap}.bundleButtons button{font-size:11px;padding:8px 9px}.bundleEditor .bundleActive{display:flex;gap:8px;align-items:center}.bundleEditor .bundleActive input{width:auto!important;display:inline-block!important;margin:0!important;accent-color:#7f35f3}.bundleSelection{display:grid;gap:4px;padding:8px;background:#120c1c;border:1px solid #7043a7}.bundleEditRow{display:grid;grid-template-columns:minmax(0,1fr) 68px 60px;gap:8px;align-items:center;border-bottom:1px solid #4e326b;padding:5px 0}.bundleEditRow input{margin:0!important;padding:6px!important}.bundleEditRow button{font:11px Consolas,monospace;color:#ffc6d2;text-align:right}.bundleEditor input,.bundleEditor select{margin-bottom:6px!important}.bundleEditor .intelActions{margin-top:12px}.bundleEditor textarea{resize:vertical}.bundleEditor .secondaryAction{margin-top:6px}
+@media(max-width:1200px){.bundleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.bundleGrid{grid-template-columns:1fr}.bundleHead h2{font-size:17px}}
+/* Astro OS shell – original desktop environment around the existing NULLWIRE application */
+.device:after{content:'ASTRO';letter-spacing:5px;color:#aaa0b4}.screen#osScreen{display:flex;position:relative;background:#120b1d;isolation:isolate;overflow:hidden}
+.osDesktop{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 82% 32%,#6b32b452 0%,#27104670 26%,transparent 58%),radial-gradient(ellipse at 19% 110%,#3d1c6b 0%,#150b23 47%,#100b19 80%);isolation:isolate}
+.osDesktop:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 125px,#ac7eff07 126px 127px,transparent 128px 252px);pointer-events:none}
+.wallpaperOrbit{position:absolute;width:min(62%,690px);aspect-ratio:1;right:7%;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.95}
+.orbitCore{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(ellipse at 30% 22%,#241331,#100c18 40%,#09070f 75%);box-shadow:-7px -7px 22px #7f35f3a6,7px 3px 35px #7f35f34d,0 0 80px #8b47ff38,inset 2px 2px 6px #a378e659;border:1px solid #9062cc80}
+.orbitCore:after{content:'';position:absolute;inset:5%;border-radius:50%;border-top:1px solid #c5a0ff40;transform:rotate(-24deg)}
+.orbitalRing{position:absolute;inset:8% -6%;border-radius:50%;border:1px solid #a66dff66;transform:rotate(-27deg) scaleY(.43);box-shadow:0 0 12px #7f35f35b,inset 0 0 12px #7f35f327}
+.orbitalRing:after{content:'';position:absolute;inset:12% -11%;border-radius:50%;border:1px solid #c59bff2e}
+.desktopShortcuts{position:relative;display:grid;grid-template-columns:110px;gap:12px;align-content:start;padding:26px 24px;width:max-content;z-index:1}
+.desktopShortcut{display:flex;flex-direction:column;align-items:center;gap:9px;padding:11px 4px;color:#fff;font:600 12px/1.3 'Segoe UI',Arial,sans-serif;border:1px solid transparent;border-radius:5px;min-height:96px;text-shadow:0 1px 4px #000}
+.desktopShortcut:hover,.desktopShortcut:focus-visible{background:#7f35f32a;border-color:#a66dff65;outline:none}
+.shortcutIcon{position:relative;display:grid;place-items:center;width:59px;height:59px;border-radius:12px;transform:perspective(300px) rotateX(3deg);background:linear-gradient(140deg,#a971fb 0%,#7F35F3 35%,#3d1775 100%);border:1px solid #d0b0ff;box-shadow:0 6px 18px #0008,0 0 16px #7f35f34d,inset 0 1px 1px #ffffff62;color:white}
+.shortcutIcon b{font:900 italic 38px/1 Consolas,monospace;letter-spacing:-6px;margin-left:-4px;transform:skewX(-7deg);text-shadow:0 1px 5px #0007}.shortcutIcon i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:4px;background:#211431;border:1px solid #c5a0fc}.shortcutIcon i:after{content:'';width:6px;height:6px;display:block;border-top:2px solid #e5d0ff;border-right:2px solid #e5d0ff;transform:rotate(45deg);margin:4px 2px}
+.appWindow{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;margin:6px 7px 0;border:1px solid #8150be;border-radius:5px 5px 2px 2px;box-shadow:0 0 18px #7f35f326;background:#100c16}
+.appWindow>header{flex:none}.appWindow>main{flex:1;min-height:0}.appWindow .workspace{min-height:0}.appWindow .tools{flex-shrink:0}.appWindow footer{padding:5px 12px}.desktopTaskbar{display:flex;flex:none;align-items:center;gap:12px;height:44px;padding:0 12px;background:linear-gradient(180deg,#231531,#160f20);border-top:1px solid #8552c5;z-index:3;font:12px 'Segoe UI',Arial,sans-serif;color:#dfd2f1}
+.osBrand{display:flex;align-items:center;gap:8px;border-right:1px solid #654287;padding-right:12px;font:700 11px Consolas,monospace;letter-spacing:1px;color:#dac5f7;white-space:nowrap}.osGlyph{position:relative;display:block;width:19px;height:19px;border:1px solid #b083fa;border-radius:50%;box-shadow:0 0 8px #7f35f366}.osGlyph:after{content:'';position:absolute;inset:4px -4px;border:1px solid #c29bff;transform:rotate(-32deg);border-radius:50%}
+.dockApp{display:flex;align-items:center;gap:8px;border:1px solid transparent;padding:5px 10px;border-radius:3px;color:#e2ccfd;font:600 11px 'Segoe UI',Arial,sans-serif;white-space:nowrap}.dockIcon{display:grid;place-items:center;flex:none;background:#7f35f3;border:1px solid #c29aff;border-radius:3px;width:23px;height:23px;color:#fff;font:900 italic 15px Consolas,monospace}.dockApp:hover,.dockApp.active{background:#7f35f32b;border-color:#9b66e5}.dockApp.active{box-shadow:inset 0 -2px #bb8aff}
+.desktopTray{margin-left:auto;display:flex;align-items:center;gap:13px;white-space:nowrap}.desktopTray time{font:11px Consolas,monospace;color:#dbc3fa}.desktopTray button{display:flex;align-items:center;gap:6px;border-radius:3px;padding:6px 8px;border:1px solid #65428d;color:#ecdcff;font:11px 'Segoe UI',Arial,sans-serif}.desktopTray button:hover{background:#6b2848;border-color:#d36a9a}.powerIcon{width:13px;height:13px;border:1.5px solid currentColor;border-top-color:transparent;border-radius:50%;position:relative}.powerIcon:after{content:'';position:absolute;top:-2px;left:4px;width:1.5px;height:7px;background:currentColor}
+#osScreen[hidden],#appWindow[hidden],#osDesktop[hidden]{display:none!important}
+@media(max-height:800px){.desktopTaskbar{height:38px}.appWindow{margin:4px 5px 0}.appWindow .mast{min-height:83px}.appWindow .history{height:clamp(135px,30vh,320px)}}
+@media(max-width:850px){.desktopShortcuts{padding:18px 12px}.wallpaperOrbit{width:78%;right:-3%}.desktopTaskbar{padding:0 8px;gap:7px}.osBrand{padding-right:7px;gap:5px}.desktopTray{gap:7px}.dockApp{padding:4px 6px}.appWindow{margin:3px 3px 0}}
+/* Preserve the transparent gameplay viewport while closed. */
+html,body{background-color:transparent!important;background-image:none!important;margin:0}html.nw-closed{opacity:0!important;pointer-events:none!important}body[hidden]{display:none!important}
+/* Astro Browser, a second application in the original Astro OS desktop. */
+.desktopShortcuts{grid-template-columns:110px;gap:8px}.browserShortcutIcon{background:linear-gradient(150deg,#a377f9,#562e9f 47%,#27144c);border-color:#c9adff}.browserGlobe{display:block;position:relative;width:34px;height:34px;border:2px solid #f2e6ff;border-radius:50%}.browserGlobe:before{content:'';position:absolute;inset:-2px 8px;border:1px solid #f2e6ff;border-radius:50%}.browserGlobe:after{content:'';position:absolute;inset:9px -2px;border-top:1px solid #f2e6ff;border-bottom:1px solid #f2e6ff;border-radius:50%}.browserGlobe.mini{width:16px;height:16px;border-width:1px}.browserGlobe.mini:before{inset:-1px 4px}.browserGlobe.mini:after{inset:4px -1px}.browserDockIcon{background:linear-gradient(145deg,#9c64f9,#55329a)}
+.browserWindow{background:#110d18;border-color:#8552c7}.browserTitle{display:flex;align-items:center;gap:12px;height:39px;flex:none;padding:5px 7px 0;background:#21142e;border-bottom:1px solid #664494}.browserTab{align-self:stretch;display:flex;align-items:center;gap:8px;min-width:135px;max-width:260px;padding:0 12px;border:1px solid #8052bb;border-radius:5px 5px 0 0;border-bottom:0;background:#30203f;color:#eee1ff;font:12px 'Segoe UI',Arial,sans-serif}.browserTab span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.browserName{margin-left:auto;font:10px Consolas,monospace;letter-spacing:1px;color:#bda6db;white-space:nowrap}.browserControl{display:grid;place-items:center;flex:none;width:31px;height:29px;background:#251832;border:1px solid #553778;border-radius:4px;font:18px/1 'Segoe UI Symbol',Arial,sans-serif;color:#e9d9ff}.browserControl:hover{background:#7f35f344;border-color:#ad78fe}.browserControl:disabled{opacity:.32;cursor:not-allowed}.closeBrowser{font-size:23px;margin-bottom:4px}.closeBrowser:hover{background:#762e51;border-color:#d96d9c}
+.browserToolbar{display:flex;flex:none;align-items:center;gap:10px;padding:8px 10px;background:#281a39;border-bottom:1px solid #7045aa}.browserNav{display:flex;gap:5px}.browserAddressForm{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:1px solid #8755c5;background:#120c1c;border-radius:4px;padding:4px 6px 4px 10px}.addressGlyph{width:8px;height:8px;border:1px solid #c29aff;border-radius:50%;box-shadow:0 0 6px #7f35f3;flex:none}.browserAddressForm input{flex:1;min-width:0;background:transparent;border:0;padding:4px 3px;outline:none;color:#eee3ff;font:12px Consolas,monospace}.browserAddressForm input:focus-visible{outline:0}.browserAddressForm:focus-within{border-color:#c29aff;box-shadow:0 0 0 1px #7f35f3}.browserAddressForm button{padding:5px 11px;background:#7f35f3;border:1px solid #aa75f3;border-radius:3px;color:white;font:600 11px 'Segoe UI',Arial,sans-serif}
+.browserPage{flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at 85% 0,#2b164745,transparent 55%),#120d19;color:#f1e9fa}.browserContent{max-width:950px;margin:0 auto;padding:30px 35px;font:14px/1.6 'Segoe UI',Arial,sans-serif}.browserContent h1{font:700 clamp(27px,3.5vw,43px)/1.1 'Segoe UI',Arial,sans-serif;letter-spacing:-1.2px;margin:0 0 9px;color:#faf4ff}.browserContent p{color:#baacd0;margin:8px 0 14px;overflow-wrap:anywhere}.browserHomePage{text-align:center;max-width:910px;padding-top:clamp(24px,6vh,66px)}.browserHomeBrand{display:flex;flex-direction:column;align-items:center;gap:14px}.homeGlobe{width:53px;height:53px;border-color:#dabdff;box-shadow:0 0 24px #7f35f37a}.homeGlobe:before{inset:-2px 13px;border-color:#d9bbff}.homeGlobe:after{inset:15px -2px;border-color:#d9bbff}.browserHomeBrand h1{margin-bottom:0}.browserSearch{display:flex;gap:8px;width:min(100%,580px);margin:20px 0;border:1px solid #7950b1;border-radius:5px;padding:6px;background:#1a1027}.browserHomePage .browserSearch{margin:20px auto 25px}.browserSearch input{min-width:0;flex:1;background:transparent;border:0;color:#fff;font:13px 'Segoe UI',Arial,sans-serif;padding:7px 9px}.browserSearch input:focus-visible{outline:0}.browserSearch:focus-within{border-color:#c39bff}.browserSearch button,.browserPrimary{background:#7f35f3;color:#fff;border:1px solid #ad78fc;border-radius:4px;font:600 13px 'Segoe UI',Arial,sans-serif;padding:10px 17px;white-space:nowrap}.browserPrimary:hover,.browserSearch button:hover{background:#9852ff}.browserLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.browserResults{display:grid;gap:10px;margin-top:20px;max-width:690px}.browserSite{display:grid;grid-template-columns:39px minmax(0,1fr);gap:11px;align-items:start;text-align:left;border:1px solid #593777;background:#1b1229;border-radius:5px;padding:13px;min-width:0}.browserSite:hover{border-color:#a46af5;background:#2c1840}.browserSiteIcon{display:grid;place-items:center;width:39px;height:39px;border-radius:5px;border:1px solid #8c5acb;background:#36204e;color:#ead9ff;font:700 22px Consolas,monospace}.browserSiteIcon.restricted{background:#7f35f3;border-color:#bc94ff;color:white}.browserSite strong{display:block;color:#f0e4ff;font:650 14px 'Segoe UI',Arial,sans-serif}.browserSite small{display:block;color:#bda2e5;font:10px Consolas,monospace;overflow-wrap:anywhere;margin:4px 0}.browserSite p{font:12px/1.35 'Segoe UI',Arial,sans-serif;margin:4px 0 0}.browserPrivate{max-width:620px;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(25px,8vh,90px)}.privateBrowserMark{width:64px;height:64px;display:grid;place-items:center;background:#7f35f3;border:1px solid #c9a3ff;border-radius:10px;font:900 italic 40px Consolas,monospace;color:#fff;box-shadow:0 0 30px #7f35f36b;margin-bottom:18px}.browserContent code{display:block;color:#c8a7f8;background:#1c112b;border:1px solid #543a73;padding:10px;max-width:100%;overflow-wrap:anywhere;margin:12px 0 20px}.browserStatus{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#20132c;border-top:1px solid #654287;color:#c2a7e4;font:10px Consolas,monospace;letter-spacing:.5px}
+@media(max-height:800px){.browserHomePage{padding-top:22px}.browserContent{padding:20px 25px}.homeGlobe{width:43px;height:43px}.homeGlobe:before{inset:-2px 10px}.homeGlobe:after{inset:11px -2px}.browserHomePage .browserSearch{margin:14px auto 17px}.browserSite{padding:10px}}
+@media(max-width:800px){.browserToolbar{gap:5px;padding:6px}.browserControl{width:27px;height:27px}.browserNav{gap:3px}.browserName{display:none}.browserTab{margin-right:auto}.browserContent{padding:18px}.browserLinks{grid-template-columns:1fr}.desktopShortcuts{grid-template-columns:93px}.dockApp{gap:4px}.desktopTray{gap:5px}.osBrand{letter-spacing:0}}
+#browserWindow[hidden]{display:none!important}
+html,body{background-color:transparent!important;background-image:none!important;margin:0}html.nw-closed{opacity:0!important;pointer-events:none!important}body[hidden]{display:none!important}
+/* Official Astro website view. Browser fallback remains visible even if framing is blocked. */
+.browserRemote{height:100%;min-height:0;width:100%;max-width:none;padding:0;display:flex;flex-direction:column;gap:0;background:#170f23}
+.browserWebsiteBar{display:flex;flex:none;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#20122f;border-bottom:1px solid #7643b8;color:#cebbe5;font:11px/1.4 'Segoe UI',Arial,sans-serif}
+.browserWebsiteBar>div{display:flex;gap:6px;flex-wrap:wrap;flex:none}.browserWebsiteBar button{background:#7f35f32b;border:1px solid #9860e1;color:#ead9ff;border-radius:3px;padding:6px 9px;font:600 11px 'Segoe UI',Arial,sans-serif}.browserWebsiteBar button:hover{background:#7f35f3;color:white}.astroWebsiteFrame{display:block;flex:1;min-height:0;width:100%;border:0;background:#17101e}
+@media(max-width:860px){.browserWebsiteBar{flex-wrap:wrap}.browserWebsiteBar>div{flex:1}.browserWebsiteBar button{white-space:nowrap}}
+/* Official Astro website's read-only public documentation view. */
+.browserRemote{height:auto;min-height:100%;display:block;background:#160e21}.browserWebsiteBar{position:sticky;top:0;z-index:2;box-shadow:0 3px 10px #0005}.readerArticle{max-width:900px;margin:0 auto;padding:25px 35px 40px;color:#e5d9f4;font:14px/1.7 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}.readerArticle h1{font:750 clamp(26px,3.4vw,42px)/1.15 'Segoe UI',Arial,sans-serif;margin:0 0 20px;color:#f4eaff}.readerArticle h2{font:700 23px/1.25 'Segoe UI',Arial,sans-serif;margin:24px 0 10px;padding-bottom:7px;border-bottom:1px solid #62418d;color:#e2c6ff}.readerArticle h3{font:700 18px 'Segoe UI',Arial,sans-serif;margin:18px 0 7px;color:#e9d5ff}.readerArticle p{margin:9px 0 14px;color:#ddd0ea}.readerArticle ul,.readerArticle ol{padding-left:25px;margin:6px 0 16px}.readerArticle li{padding:3px 0}.readerArticle blockquote{border-left:3px solid #7f35f3;background:#7f35f31d;margin:12px 0;padding:10px 15px;color:#dbc9f0}.readerArticle pre{white-space:pre-wrap;background:#110a1a;color:#d7b9ff;border:1px solid #68418f;padding:12px;overflow-wrap:anywhere}.readerArticle code{display:inline;padding:2px 4px;border:0;background:#2a1740}.readerArticle hr{border:0;border-top:1px solid #56357c;margin:21px 0}.readerArticle .readerLink{display:inline;color:#cfaaff;text-decoration:underline;text-decoration-color:#a36cfc;text-underline-offset:3px;font:inherit;text-align:left;cursor:pointer}.readerArticle .readerLink:hover{color:#fff}.readerArticle strong{color:#f3e5ff}.readerTableRow{display:flex;border:1px solid #523579;gap:10px;padding:6px 9px;margin-top:-1px}.readerTableRow span{flex:1;min-width:0}.readerQuickLinks{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.readerQuickLinks button{border:1px solid #9c63f5;background:#7f35f330;color:#fff;border-radius:3px;padding:9px 13px;font:12px 'Segoe UI',Arial,sans-serif}.readerQuickLinks button:hover{background:#7f35f3}@media(max-width:800px){.readerArticle{padding:18px 20px 30px}.readerArticle h2{font-size:19px}}
+.ruleGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.ruleGrid button{padding:15px;text-align:left;background:#29183e;color:#efe6ff;border:1px solid #7649ae;border-radius:5px;font:600 14px Segoe UI,Arial}.ruleGrid button:hover{background:#7f35f3}.ruleGrid button:after{content:"›";float:right}.readerArticle .rulePicture{display:block;width:auto;max-width:100%;max-height:65vh;object-fit:contain;border-radius:6px;margin:14px auto 22px}.astroCommunity{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;margin:16px 0 22px;border:1px solid #9055e9;border-radius:7px;background:linear-gradient(115deg,#39215c,#20132e)}.astroCommunity strong{font:700 18px 'Segoe UI',sans-serif}.astroCommunity p{font-size:13px;margin:3px 0 0;color:#d5c2f2}.astroCommunity button{background:#7f35f3;border:1px solid #ba90ff;border-radius:5px;padding:10px 17px;color:white;font-weight:600;white-space:nowrap}.astroCommunity button:hover{background:#9652ff}#autosWindow{background:radial-gradient(ellipse at top right,#361861,transparent 60%),#110c19}#autoExit{margin-left:auto;font-size:24px}.autoBody{padding:4%;overflow:auto}.autoTop,.autoTools{display:flex;align-items:center;justify-content:space-between;gap:12px}.autoTools{margin:20px 0 10px;flex-wrap:wrap}.autoTools input{flex:1;min-width:120px;background:#110c18;border:1px solid #684293;padding:11px}.autoTools button,.autoBottom button{padding:10px;background:#302042;border:1px solid #8956c8;border-radius:4px}.autoTools button:hover,.autoBottom button:hover{background:#7f35f3}#autoStatus{color:#d6baff;margin:10px 0}#autoList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}#autoList article{background:#211530;border:1px solid #62408c;border-top:3px solid #7f35f3;padding:20px;overflow-wrap:anywhere;border-radius:6px}#autoList strong{font-size:22px;color:#dabcff}#autoList h2{margin:14px 0;font:700 23px Segoe UI,Arial}.autoBottom{border-top:1px solid #58387a;margin-top:18px;padding-top:12px}.autoBottom b,.autoBottom small{display:block;margin-bottom:5px}.autoBottom small{color:#c6abd9}.autoBottom button{margin:8px 6px 0 0}.autoLogo{font:900 italic 23px Arial}.desktopShortcuts{max-height:100%;overflow:auto}#content [data-auto] small{display:block;margin:12px 0}</style><body hidden><button hidden id="ping" role="status"></button><div class="device"><div class="screen" id="osScreen"><section id="osDesktop" class="osDesktop" aria-label="Astro workstation desktop"><div class="wallpaperOrbit" aria-hidden="true"><div class="orbitCore"></div><div class="orbitalRing"></div></div><div class="desktopShortcuts"><button id="launchNullwire" class="desktopShortcut" aria-label="Open NULLWIRE"><span class="shortcutIcon" aria-hidden="true"><b>N</b><i></i></span><span>NULLWIRE</span></button><button id="launchBrowser" class="desktopShortcut" aria-label="Open Astro Browser"><span class="shortcutIcon browserShortcutIcon" aria-hidden="true"><span class="browserGlobe"></span><i></i></span><span>Astro Browser</span></button><button id="autosLaunch" class="desktopShortcut"><span class="shortcutIcon autoLogo">A//</span>Astro Autos</button></div></section><div id="appWindow" class="appWindow" hidden><header><strong><span class="brandMark">N</span>NULLWIRE</strong><div class="address"><span class="dot">&#9679;</span><span class="route" id="route">nw://astro.local/access</span></div><small id=statusText>LOCKED</small><button id="quit" aria-label="Close NULLWIRE and return to desktop">&times;</button></header><div id="notice" role="alert"></div>
+<main><div id=gate><article><div class=artbox><canvas id=art></canvas><small class=corner>NULLWIRE // RESTRICTED NODE</small></div><div class=login><em>NULLWIRE / PRIVATE NODE</em><h1>Access<br><b>restricted.</b></h1><form id=auth><label for=pass>NETWORK PASSWORD</label><div class=field><b>&gt;_</b><input type=password id=pass required placeholder="Enter password" autocomplete=off><button type=button id=reveal>Show</button></div><button class=cta>Authenticate</button><div id=err role=alert></div></form></div></article></div>
+<div id=portal hidden><aside class=rail><div class="railLabel">Directory</div><div class=strip id=tabs></div><div class=account><button id=handle>Alias</button><button id=auditNav hidden>Admin Logs</button><button id=lock>Log out</button></div></aside><div class=workspace><div class=mast><canvas id=signal></canvas><em id=channel>ASTRO // EXCHANGE</em><h1 id=viewTitle>Black market</h1></div><div class=tools><div class="searchWrap"><input id=search placeholder="Search this section" aria-label="Search this section"></div><button id=post>+ New post</button></div><section id=feed></section></div></div><footer><small>NULLWIRE / ASTRO RP</small><small>ESC TO DESKTOP</small></footer></main></div><section id="browserWindow" class="appWindow browserWindow" hidden aria-label="Astro Browser"><div class="browserTitle"><div class="browserTab"><span class="browserGlobe mini" aria-hidden="true"></span><span id="browserTabTitle">New tab</span></div><span class="browserName">ASTRO BROWSER</span><button id="browserClose" class="browserControl closeBrowser" aria-label="Close browser">&times;</button></div><div class="browserToolbar"><div class="browserNav"><button id="browserBack" class="browserControl" title="Back" aria-label="Back">&larr;</button><button id="browserForward" class="browserControl" title="Forward" aria-label="Forward">&rarr;</button><button id="browserRefresh" class="browserControl" title="Refresh" aria-label="Refresh">&#8635;</button><button id="browserHome" class="browserControl" title="Home" aria-label="Home">&#8962;</button></div><form id="browserAddressForm" class="browserAddressForm"><span class="addressGlyph" aria-hidden="true"></span><input id="browserAddress" aria-label="Address or search" autocomplete="off" spellcheck="false" placeholder="Search local sites or enter an address"><button type="submit" aria-label="Go to address">Go</button></form></div><div id="browserPage" class="browserPage"></div><div class="browserStatus"><span>ASTRO LOCAL NETWORK</span><span id="browserStatusText">Local page</span></div></section><section class="appWindow" id="autosWindow" hidden><header><strong>ASTRO AUTOS</strong><button id="autoExit" aria-label="Close car listings">&times;</button></header><div class="autoBody"><div class="autoTop"><h1>Cars for sale</h1><button class="cta" id="autoNew">+ List a car</button></div><div class="autoTools"><input id="autoSearch" placeholder="Search vehicles" aria-label="Search vehicles"><button id="autoMine">My listings</button><button id="autoRefresh">Refresh</button></div><p id="autoStatus" role="status"></p><div id="autoList"></div></div></section><div class="desktopTaskbar"><div class="osBrand"><span class="osGlyph" aria-hidden="true"></span><span>ASTRO OS</span></div><button id="dockNullwire" class="dockApp" title="Open NULLWIRE" aria-label="Open NULLWIRE"><span class="dockIcon" aria-hidden="true">N</span><span>NULLWIRE</span></button><button id="dockBrowser" class="dockApp" title="Open Astro Browser" aria-label="Open Astro Browser"><span class="dockIcon browserDockIcon" aria-hidden="true"><span class="browserGlobe mini"></span></span><span>Browser</span></button><button id="autosDock" class="dockApp"><span class="dockIcon">A</span>Autos</button><div class="desktopTray"><time id="osClock" aria-label="Local time"></time><button id="desktopExit" title="Close desktop and return to game" aria-label="Close desktop and return to game"><span class="powerIcon" aria-hidden="true"></span><span>Exit</span></button></div></div></div><div class="glass"></div></div>
+<dialog id="userProfile" aria-labelledby="profileTitle"><div class="bar"><div><em>Market profile</em><h2 id="profileTitle"></h2></div><button onclick="userProfile.close()" aria-label="Close profile">[ X ]</button></div><small id="profileCount"></small><div id="profileRows"></div></dialog><dialog id=panel><div class=bar><h2 id=heading></h2><button onclick="panel.close()" aria-label="Close">&times;</button></div><div id=content></div></dialog>
+<script>
+const illustrations=["<g transform=\"translate(130 80)\" stroke=\"#e6d6ff\" fill=\"#281949\"><rect x=\"-73\" y=\"-65\" width=\"146\" height=\"130\" rx=\"12\" stroke-width=\"3\"/><circle r=\"55\" stroke-width=\"5\"/><circle r=\"42\" stroke=\"#9775db\"/><g transform=\"rotate(0)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/><path d=\"M0 0V-33\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g transform=\"rotate(30)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/></g><g transform=\"rotate(60)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/><path d=\"M0 0V-33\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g transform=\"rotate(90)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/></g><g transform=\"rotate(120)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/><path d=\"M0 0V-33\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g transform=\"rotate(150)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/></g><g transform=\"rotate(180)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/><path d=\"M0 0V-33\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g transform=\"rotate(210)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/></g><g transform=\"rotate(240)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/><path d=\"M0 0V-33\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g transform=\"rotate(270)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/></g><g transform=\"rotate(300)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/><path d=\"M0 0V-33\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g transform=\"rotate(330)\"><circle cy=\"-48\" r=\"2\" fill=\"white\"/></g><circle r=\"12\" fill=\"#a07af3\"/><circle r=\"6\"/><path d=\"M-68 -35h10v16h-10zM-68 19h10v16h-10z\" fill=\"#dccaff\"/></g>","<g stroke=\"#e6d6ff\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M35 59L158 23 226 47 100 86Z\" fill=\"#7F35F3\"/><path d=\"M35 59L100 86V146L35 115Z\" fill=\"#281a48\"/><path d=\"M100 86L226 47V106L100 146Z\" fill=\"#54338d\"/><path d=\"M42 70L92 91V135L42 111ZM67 80V123M53 74V116M81 85V129\" fill=\"none\"/><path transform=\"translate(0 0)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(10 -3.1)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(20 -6.2)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(30 -9.3)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(40 -12.4)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(50 -15.5)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(60 -18.6)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(70 -21.7)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(80 -24.8)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(90 -27.900000000000002)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/><path transform=\"translate(100 -31)\" d=\"M112 89v46\" stroke=\"#bc9bf4\" stroke-width=\"4\"/></g>","<g stroke=\"#f4e7ff\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M42 62L79 23H181L218 62L130 143Z\" fill=\"#7F35F3\"/><path d=\"M42 62H218L181 23L165 62L130 23L95 62L79 23Z\" fill=\"#c8a5ff\"/><path d=\"M95 62L130 143L165 62Z\" fill=\"#492487\"/><path d=\"M79 23L165 62M181 23L95 62M42 62L130 143L218 62\" fill=\"none\"/><path d=\"M202 8v29M187 23h30M51 97v22M40 108h22\"/></g>"];const categories=['All','Black market','City intel','Anonymous board','Bookmarks','Heist intel','Dark Chat','Inbox','Admin Logs','Heist Store']
+let catalog=[];let tab=0,items=[],aliasName='',threads=[],lines=[],selected='',unread=0
+const timeOf=n=>new Date(n).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+function node(parent,tag,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+let aliasPrice=0
+function showAlias(){handle.textContent='@'+aliasName;handle.disabled=false}
+function claim(){
+ heading.textContent='Change alias'
+ content.replaceChildren()
+ node(content,'em','Current: @'+aliasName)
+ node(content,'p','Get a new random number for '+aliasPrice+' Marked Money items. Each bundle counts as one, regardless of value. This changes your alias across characters. Earlier posts and messages keep the old number.')
+ const buy=node(content,'button','Pay '+aliasPrice+' Marked Money & change alias')
+ buy.className='cta'
+ buy.onclick=()=>{buy.disabled=true;send('alias',{current:aliasName,price:aliasPrice});setTimeout(()=>buy.disabled=false,3000)}
+ node(content,'button','Cancel').onclick=()=>panel.close()
+ panel.showModal()
+}
+handle.onclick=claim
+let intelAdmin=false,moderate=false,replying=null,pingTimer
+let auditAdmin=false,auditData=null,auditFilter='All activity'
+let storeAdmin=false,storeData=null
+function quotePreview(){
+ const el=feed.querySelector('.replyPreview')
+ if(!el)return
+ el.hidden=!replying;el.replaceChildren()
+ if(!replying)return
+ let cancel=node(el,'button','Cancel')
+ cancel.onclick=()=>{replying=null;quotePreview()}
+ node(el,'b','Replying to @'+replying[0]+'  ')
+ el.append(document.createTextNode(replying[1].slice(0,90)))
+}
+function historyView(parent,rows){
+ parent.replaceChildren()
+ if(!rows.length)node(parent,'p','No messages yet.').className='chatEmpty'
+ for(const [name,text,at,original] of rows){
+ let r=node(parent,'p','')
+ if(original&&moderate){
+ const remove=node(r,'button','Delete');remove.className='respond erase'
+ remove.onclick=()=>{
+ if(remove.textContent==='Confirm delete'){remove.disabled=true;send('deletePublic',{id:original[3]});return}
+ remove.textContent='Confirm delete'
+ setTimeout(()=>{remove.disabled=false;remove.textContent='Delete'},4000)
+ }
+ }
+ if(original&&aliasName){
+ let b=node(r,'button','Reply');b.className='respond'
+ b.onclick=()=>{replying=original;quotePreview();feed.querySelector('input')?.focus()}
+}
+const who=node(r,'b',name+' ');profileLink(who,name.split(' ').pop());node(r,'time',timeOf(at))
+ if(original&&original[4]){
+ const q=original[4];node(r,'small','@'+q[0]+'  '+q[1].slice(0,110)).className='quoted'
+ if(q[0]===aliasName)r.className='addressed'
+ }
+ r.append(document.createTextNode('\n'+text))
+ }
+ parent.scrollTop=parent.scrollHeight
+}
+function compose(parent,fn){
+ let form=node(parent,'form','');form.className='compose'
+ let field=node(form,'input','');field.placeholder='Write a message...';field.maxLength=300;field.required=true
+ node(form,'button','Send')
+ form.onsubmit=e=>{e.preventDefault();if(field.value.trim()){notice.textContent='';fn(field.value.trim())}}
+}
+function publicView(){
+ feed.className='chat'
+ node(feed,'em','Dark Chat / visible to signed-in players')
+ let box=node(feed,'div','');box.className='history';historyView(box,lines.map(x=>['@'+x[0],x[1],x[2],x]))
+ if(aliasName){
+ node(feed,'div','').className='quoted replyPreview';quotePreview()
+ compose(feed,text=>send('public',{text,replyId:replying?.[3]||''}))
+ }
+ else {let b=node(feed,'button','Choose a username to chat');b.onclick=claim}
+}
+function direct(t,listing){
+ selected=t?t.id:''
+ heading.textContent=t?t.title:listing[1];content.replaceChildren()
+ const peer=t?t.role:listing[2];profileLink(node(content,'em','PRIVATE // '+peer),peer.split(' ').pop())
+ let box=node(content,'div','');box.className='history'
+ const draw=()=>historyView(box,t?t.lines.map(x=>[x[0]?'You':t.role,x[1],x[2]]):[])
+ compose(content,text=>send('message',{thread:selected,listing:listing?listing[5]:'',text}))
+ if(!panel.open)panel.showModal()
+ draw()
+}
+panel.onclose=()=>{selected=''}
+function inboxView(){
+ threads.filter(t=>(t.title+' '+t.role).toLowerCase().includes(search.value.toLowerCase())).forEach(t=>{
+ let a=node(feed,'button','');profileLink(node(a,'em',t.role),t.role.split(' ').pop());node(a,'strong',t.title);node(a,'span',t.lines[t.lines.length-1][1].slice(0,65));a.onclick=()=>direct(t)
+ })
+ if(!feed.childElementCount)node(feed,'p','No conversations found. Open a market listing to message its owner.')
+}
+
+const send=(name,data={})=>fetch('https://'+GetParentResourceName()+'/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+function save(){localStorage.nwStars=JSON.stringify(items.filter(x=>x[4]).map(x=>x[5]))}
+function openListing(v){if(v[0]===5&&v[9])return openHeist(v);heading.textContent=v[1];content.innerHTML='<em></em><p></p><button class=cta></button>';content.children[0].dataset.listing=v[5];content.children[0].textContent=(v[7]==='wanted'?'WANTED // ':'')+v[2];content.children[1].textContent=(v[8]?'Item ID: '+v[8]+'\n':'')+v[3];if(v[0]===1)profileLink(content.children[0],v[2]);let b=content.lastChild;b.textContent=v[4]?'Remove bookmark':'Bookmark';b.onclick=()=>{v[4]=!v[4];save();render();panel.close()};if(v[6]==='contact'){let contact=node(content,'button',v[7]==='wanted'?'Message buyer':'Message seller');contact.className='cta';contact.onclick=()=>direct(threads.find(t=>t.listing===v[5]),v)}
+if(v[6]==='mine'){
+ const note=node(content,'p','Your listing · Replies arrive in Inbox')
+ const remove=node(content,'button','Delete listing');remove.className='eraseListing'
+ const cancel=node(content,'button','Cancel');cancel.hidden=true
+ cancel.onclick=()=>{remove.textContent='Delete listing';cancel.hidden=true;note.textContent='Your listing · Replies arrive in Inbox'}
+ remove.onclick=()=>{
+ if(cancel.hidden){note.textContent='Remove this listing for everyone? Existing chats will stay in your inbox.';remove.textContent='Confirm deletion';cancel.hidden=false;return}
+ remove.disabled=true;send('deleteListing',{id:v[5]});setTimeout(()=>{remove.disabled=false},3000)
+ }
+}
+if(!panel.open)panel.showModal()}
+
+const itemImages={"weapon_dagger":"weapon_dagger.png","weapon_bat":"weapon_bat.png","weapon_bottle":"weapon_bottle.png","weapon_crowbar":"weapon_crowbar.png","weapon_flashlight":"weapon_flashlight.png","weapon_golfclub":"weapon_golfclub.png","weapon_hammer":"weapon_hammer.png","weapon_hatchet":"weapon_hatchet.png","weapon_knuckle":"weapon_knuckle.png","weapon_knife":"weapon_knife.png","weapon_machete":"weapon_machete.png","weapon_switchblade":"weapon_switchblade.png","weapon_nightstick":"weapon_nightstick.png","weapon_wrench":"weapon_wrench.png","weapon_battleaxe":"weapon_battleaxe.png","weapon_poolcue":"weapon_poolcue.png","weapon_briefcase":"weapon_briefcase.png","weapon_garbagebag":"weapon_garbagebag.png","weapon_handcuffs":"weapon_handcuffs.png","weapon_stone_hatchet":"weapon_stone_hatchet.png","weapon_pistol":"weapon_pistol.png","weapon_pistol_mk2":"weapon_pistol_mk2.png","weapon_combatpistol":"weapon_combatpistol.png","weapon_appistol":"weapon_appistol.png","weapon_stungun":"weapon_stungun.png","weapon_pistol50":"weapon_pistol50.png","weapon_snspistol":"weapon_snspistol.png","weapon_heavypistol":"weapon_heavypistol.png","weapon_vintagepistol":"weapon_vintagepistol.png","weapon_flaregun":"weapon_flaregun.png","weapon_marksmanpistol":"weapon_marksmanpistol.png","weapon_revolver":"weapon_revolver.png","weapon_revolver_mk2":"weapon_revolver_mk2.png","weapon_doubleaction":"weapon_doubleaction.png","weapon_snspistol_mk2":"weapon_snspistol_mk2.png","weapon_raypistol":"weapon_raypistol.png","weapon_ceramicpistol":"weapon_ceramicpistol.png","weapon_navyrevolver":"weapon_navyrevolver.png","weapon_gadgetpistol":"weapon_gadgetpistol.png","weapon_pistolxm3":"weapon_pistolxm3.png","weapon_microsmg":"weapon_microsmg.png","weapon_smg":"weapon_smg.png","weapon_smg_mk2":"weapon_smg_mk2.png","weapon_assaultsmg":"weapon_assaultsmg.png","weapon_combatpdw":"weapon_combatpdw.png","weapon_machinepistol":"weapon_machinepistol.png","weapon_minismg":"weapon_minismg.png","weapon_raycarbine":"weapon_raycarbine.png","weapon_pumpshotgun":"weapon_pumpshotgun.png","weapon_sawnoffshotgun":"weapon_sawnoffshotgun.png","weapon_assaultshotgun":"weapon_assaultshotgun.png","weapon_bullpupshotgun":"weapon_bullpupshotgun.png","weapon_musket":"weapon_musket.png","weapon_heavyshotgun":"weapon_heavyshotgun.png","weapon_dbshotgun":"weapon_dbshotgun.png","weapon_autoshotgun":"weapon_autoshotgun.png","weapon_pumpshotgun_mk2":"weapon_pumpshotgun_mk2.png","weapon_combatshotgun":"weapon_combatshotgun.png","weapon_assaultrifle":"weapon_assaultrifle.png","weapon_assaultrifle_mk2":"weapon_assaultrifle_mk2.png","weapon_carbinerifle":"weapon_carbinerifle.png","weapon_carbinerifle_mk2":"weapon_carbinerifle_mk2.png","weapon_advancedrifle":"weapon_advancedrifle.png","weapon_specialcarbine":"weapon_specialcarbine.png","weapon_bullpuprifle":"weapon_bullpuprifle.png","weapon_compactrifle":"weapon_compactrifle.png","weapon_specialcarbine_mk2":"weapon_specialcarbine_mk2.png","weapon_bullpuprifle_mk2":"weapon_bullpuprifle_mk2.png","weapon_militaryrifle":"weapon_militaryrifle.png","weapon_mg":"weapon_mg.png","weapon_combatmg":"weapon_combatmg.png","weapon_gusenberg":"weapon_gusenberg.png","weapon_combatmg_mk2":"weapon_combatmg_mk2.png","weapon_sniperrifle":"weapon_sniperrifle.png","weapon_heavysniper":"weapon_heavysniper.png","weapon_marksmanrifle":"weapon_marksmanrifle.png","weapon_heavysniper_mk2":"weapon_heavysniper_mk2.png","weapon_marksmanrifle_mk2":"weapon_marksmanrifle_mk2.png","weapon_rpg":"weapon_rpg.png","weapon_grenadelauncher":"weapon_grenadelauncher.png","weapon_grenadelauncher_smoke":"weapon_smokegrenade.png","weapon_minigun":"weapon_minigun.png","weapon_firework":"weapon_firework.png","weapon_railgun":"weapon_railgun.png","weapon_railgunxm3":"weapon_railgunxm3.png","weapon_hominglauncher":"weapon_hominglauncher.png","weapon_compactlauncher":"weapon_compactlauncher.png","weapon_rayminigun":"weapon_rayminigun.png","weapon_grenade":"weapon_grenade.png","weapon_bzgas":"weapon_bzgas.png","weapon_molotov":"weapon_molotov.png","weapon_stickybomb":"weapon_stickybomb.png","weapon_snowball":"weapon_snowball.png","weapon_pipebomb":"weapon_pipebomb.png","weapon_ball":"weapon_ball.png","weapon_flare":"weapon_flare.png","weapon_petrolcan":"weapon_petrolcan.png","weapon_fireextinguisher":"weapon_fireextinguisher.png","weapon_hazardcan":"weapon_hazardcan.png","clip_attachment":"clip_attachment.png","drum_attachment":"drum_attachment.png","flashlight_attachment":"flashlight_attachment.png","suppressor_attachment":"suppressor_attachment.png","smallscope_attachment":"smallscope_attachment.png","medscope_attachment":"medscope_attachment.png","largescope_attachment":"largescope_attachment.png","holoscope_attachment":"holoscope_attachment.png","advscope_attachment":"advscope_attachment.png","nvscope_attachment":"nvscope_attachment.png","thermalscope_attachment":"thermalscope_attachment.png","flat_muzzle_brake":"flat_muzzle_brake.png","tactical_muzzle_brake":"tactical_muzzle_brake.png","fat_end_muzzle_brake":"fat_end_muzzle_brake.png","precision_muzzle_brake":"precision_muzzle_brake.png","heavy_duty_muzzle_brake":"heavy_duty_muzzle_brake.png","slanted_muzzle_brake":"slanted_muzzle_brake.png","split_end_muzzle_brake":"split_end_muzzle_brake.png","squared_muzzle_brake":"squared_muzzle_brake.png","bellend_muzzle_brake":"bellend_muzzle_brake.png","barrel_attachment":"barrel_attachment.png","grip_attachment":"grip_attachment.png","comp_attachment":"comp_attachment.png","digicamo_attachment":"digicamo_attachment.png","brushcamo_attachment":"brushcamo_attachment.png","woodcamo_attachment":"woodcamo_attachment.png","skullcamo_attachment":"skullcamo_attachment.png","sessantacamo_attachment":"sessantacamo_attachment.png","perseuscamo_attachment":"perseuscamo_attachment.png","leopardcamo_attachment":"leopardcamo_attachment.png","zebracamo_attachment":"zebracamo_attachment.png","geocamo_attachment":"geocamo_attachment.png","boomcamo_attachment":"boomcamo_attachment.png","patriotcamo_attachment":"patriotcamo_attachment.png","weapontint_0":"weapontint_black.png","weapontint_1":"weapontint_green.png","weapontint_2":"weapontint_gold.png","weapontint_3":"weapontint_pink.png","weapontint_4":"weapontint_army.png","weapontint_5":"weapontint_lspd.png","weapontint_6":"weapontint_orange.png","weapontint_7":"weapontint_plat.png","weapontint_mk2_0":"weapontint_black.png","weapontint_mk2_1":"weapontint_black.png","weapontint_mk2_2":"weapontint_black.png","weapontint_mk2_3":"weapontint_black.png","weapontint_mk2_4":"weapontint_black.png","weapontint_mk2_5":"weapontint_black.png","weapontint_mk2_6":"weapontint_black.png","weapontint_mk2_7":"weapontint_black.png","weapontint_mk2_8":"weapontint_black.png","weapontint_mk2_9":"weapontint_black.png","weapontint_mk2_10":"weapontint_black.png","weapontint_mk2_11":"weapontint_black.png","weapontint_mk2_12":"weapontint_black.png","weapontint_mk2_13":"weapontint_black.png","weapontint_mk2_14":"weapontint_black.png","weapontint_mk2_15":"weapontint_black.png","weapontint_mk2_16":"weapontint_black.png","weapontint_mk2_17":"weapontint_black.png","weapontint_mk2_18":"weapontint_black.png","weapontint_mk2_19":"weapontint_black.png","weapontint_mk2_20":"weapontint_black.png","weapontint_mk2_21":"weapontint_black.png","weapontint_mk2_22":"weapontint_black.png","weapontint_mk2_23":"weapontint_black.png","weapontint_mk2_24":"weapontint_black.png","weapontint_mk2_25":"weapontint_black.png","weapontint_mk2_26":"weapontint_black.png","weapontint_mk2_27":"weapontint_black.png","weapontint_mk2_28":"weapontint_black.png","weapontint_mk2_29":"weapontint_black.png","weapontint_mk2_30":"weapontint_black.png","weapontint_mk2_31":"weapontint_black.png","weapontint_mk2_32":"weapontint_black.png","pistol_ammo":"pistol_ammo.png","rifle_ammo":"rifle_ammo.png","smg_ammo":"smg_ammo.png","shotgun_ammo":"shotgun_ammo.png","mg_ammo":"mg_ammo.png","snp_ammo":"rifle_ammo.png","id_card":"id_card.png","driver_license":"driver_license.png","lawyerpass":"lawyerpass.png","weaponlicense":"weapon_license.png","bank_card":"bank_card.png","security_card_01":"security_card_01.png","security_card_02":"security_card_02.png","tosti":"tosti.png","twerks_candy":"twerks_candy.png","snikkel_candy":"snikkel_candy.png","sandwich":"sandwich.png","water_bottle":"water_bottle.png","coffee":"coffee.png","kurkakola":"cola.png","beer":"beer.png","whiskey":"whiskey.png","vodka":"vodka.png","grape":"grape.png","wine":"wine.png","grapejuice":"grapejuice.png","joint":"joint.png","cokebaggy":"cocaine_baggy.png","crack_baggy":"crack_baggy.png","xtcbaggy":"xtc_baggy.png","coke_brick":"coke_brick.png","weed_brick":"weed_brick.png","coke_small_brick":"coke_small_brick.png","oxy":"oxy.png","meth":"meth_baggy.png","rolling_paper":"rolling_paper.png","weed_whitewidow":"weed_baggy.png","weed_skunk":"weed_baggy.png","weed_purplehaze":"weed_baggy.png","weed_ogkush":"weed_baggy.png","weed_amnesia":"weed_baggy.png","weed_ak47":"weed_baggy.png","weed_whitewidow_seed":"weed_seed.png","weed_skunk_seed":"weed_seed.png","weed_purplehaze_seed":"weed_seed.png","weed_ogkush_seed":"weed_seed.png","weed_amnesia_seed":"weed_seed.png","weed_ak47_seed":"weed_seed.png","empty_weed_bag":"weed_baggy_empty.png","weed_nutrition":"weed_nutrition.png","plastic":"plastic.png","metalscrap":"metalscrap.png","copper":"copper.png","aluminum":"aluminum.png","aluminumoxide":"aluminumoxide.png","iron":"iron.png","ironoxide":"ironoxide.png","steel":"steel.png","rubber":"rubber.png","glass":"glass.png","lockpick":"lockpick.png","advancedlockpick":"advancedlockpick.png","electronickit":"electronickit.png","gatecrack":"usb_device.png","thermite":"thermite.png","trojan_usb":"usb_device.png","screwdriverset":"screwdriverset.png","drill":"drill.png","nitrous":"nitrous.png","repairkit":"repairkit.png","advancedrepairkit":"advancedkit.png","cleaningkit":"cleaningkit.png","tunerlaptop":"tunerchip.png","harness":"harness.png","jerry_can":"jerry_can.png","tirerepairkit":"tirerepairkit.png","veh_toolbox":"veh_toolbox.png","veh_armor":"veh_armor.png","veh_brakes":"veh_brakes.png","veh_engine":"veh_engine.png","veh_suspension":"veh_suspension.png","veh_transmission":"veh_transmission.png","veh_turbo":"veh_turbo.png","veh_interior":"veh_interior.png","veh_exterior":"veh_exterior.png","veh_wheels":"veh_wheels.png","veh_neons":"veh_neons.png","veh_xenons":"veh_xenons.png","veh_tint":"veh_tint.png","veh_plates":"veh_plates.png","firstaid":"firstaid.png","bandage":"bandage.png","ifaks":"ifaks.png","painkillers":"painkillers.png","walkstick":"walkstick.png","phone":"phone.png","radio":"radio.png","iphone":"iphone.png","samsungphone":"samsungphone.png","laptop":"laptop.png","tablet":"tablet.png","fitbit":"fitbit.png","radioscanner":"radioscanner.png","pinger":"pinger.png","cryptostick":"cryptostick.png","rolex":"rolex.png","diamond_ring":"diamond_ring.png","goldchain":"goldchain.png","tenkgoldchain":"10kgoldchain.png","goldbar":"goldbar.png","armor":"armor.png","heavyarmor":"armor.png","handcuffs":"handcuffs.png","police_stormram":"police_stormram.png","empty_evidence_bag":"evidence.png","filled_evidence_bag":"evidence.png","firework1":"firework1.png","firework2":"firework2.png","firework3":"firework3.png","firework4":"firework4.png","dendrogyra_coral":"dendrogyra_coral.png","antipatharia_coral":"antipatharia_coral.png","diving_gear":"diving_gear.png","diving_fill":"diving_tube.png","casinochips":"casinochips.png","stickynote":"stickynote.png","moneybag":"moneybag.png","parachute":"parachute.png","binoculars":"binoculars.png","lighter":"lighter.png","certificate":"certificate.png","markedbills":"markedbills.png","labkey":"labkey.png","printerdocument":"printerdocument.png","newscam":"newscam.png","newsmic":"newsmic.png","newsbmic":"newsbmic.png","item_bench":"workbench.png","attachment_bench":"attworkbench.png"}
+function setItemImage(el,id){
+ const fallback=node(el,'span','');fallback.className='itemFallback';fallback.textContent=String.fromCodePoint(9671)
+ if(!id||!Object.prototype.hasOwnProperty.call(itemImages,id))return
+ const pic=document.createElement('img');pic.alt='';pic.loading='lazy'
+ pic.onload=()=>{fallback.remove();pic.hidden=false}
+ pic.onerror=()=>pic.remove()
+ pic.hidden=true;el.append(pic);pic.src=resolveImage(id)
+}
+function resolveImage(id){return 'https://cfx-nui-qb-inventory/html/images/'+encodeURIComponent(itemImages[id])}
+function openHeist(v){
+ const entry=v[9]
+ heading.textContent=entry.title
+ content.replaceChildren()
+ const detail=node(content,'div','');detail.dataset.intelDetail=entry.id
+ const meta=node(detail,'div','');meta.className='intelMeta'
+ for(const [key,val] of [['Crew size',entry.crew||'Not specified'],['Difficulty',entry.difficulty]]){
+   const cell=node(meta,'div','');node(cell,'small',key);node(cell,'strong',val)
+ }
+ for(const [label,value] of [['Required items',entry.requirements],['Briefing',entry.briefing],['Potential reward',entry.reward],['Notes',entry.notes]]){
+   if(!value)continue
+   const group=node(detail,'section','');group.className='intelSection'
+   node(group,'em',label);node(group,'p',value)
+ }
+ const actions=node(content,'div','');actions.className='intelActions'
+ const bookmark=node(actions,'button',v[4]?'Remove bookmark':'Bookmark');bookmark.className='cta'
+ bookmark.onclick=()=>{v[4]=!v[4];save();render();bookmark.textContent=v[4]?'Remove bookmark':'Bookmark'}
+ if(intelAdmin){
+   const edit=node(actions,'button','Edit intel');edit.className='secondaryAction';edit.onclick=()=>editHeist(entry)
+   const remove=node(actions,'button','Delete intel');remove.className='eraseListing'
+   const cancel=node(actions,'button','Cancel');cancel.hidden=true
+   const confirm=node(content,'p','Delete this briefing for everyone?');confirm.hidden=true
+   cancel.onclick=()=>{remove.textContent='Delete intel';cancel.hidden=true;confirm.hidden=true}
+   remove.onclick=()=>{
+     if(cancel.hidden){confirm.hidden=false;remove.textContent='Confirm deletion';cancel.hidden=false;return}
+     remove.disabled=true;send('intelRemove',{id:entry.id,revision:entry.revision})
+     setTimeout(()=>remove.disabled=false,3000)
+   }
+ }
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+}
+function editHeist(entry=null){
+ if(!intelAdmin)return
+ heading.textContent=entry?'Edit heist intel':'Add heist intel'
+ content.replaceChildren()
+ const form=node(content,'form','');form.className='intelForm';form.dataset.intelEdit=entry?.id||'new'
+ const createField=(parent,name,label,max,placeholder,required,multiline)=>{
+   const wrap=node(parent,'label',label+(required?' *':''))
+   const el=document.createElement(multiline?'textarea':'input')
+   el.name=name;el.maxLength=max;el.required=required;el.placeholder=placeholder
+   if(multiline)el.rows=name==='briefing'?5:3
+   el.value=entry?.[name]||'';wrap.append(el)
+   return el
+ }
+ const title=createField(form,'title','Heist name',80,'Enter briefing title',true,false)
+ const duo=node(form,'div','');duo.className='intelDuo'
+ createField(duo,'crew','Crew size',40,'e.g. 2-4',false,false)
+ const diffLabel=node(duo,'label','Difficulty *'),difficulty=document.createElement('select');difficulty.name='difficulty';difficulty.required=true
+ for(const name of ['Starter','Intermediate','Expert'])difficulty.add(new Option(name,name))
+ difficulty.value=entry?.difficulty||'Intermediate';diffLabel.append(difficulty)
+ createField(form,'requirements','Required items',400,'List the in-city items needed',false,true)
+ createField(form,'briefing','Heist briefing',1800,'Describe the in-game objectives and rules',true,true)
+ createField(form,'reward','Potential reward',250,'Reward or payout',false,false)
+ createField(form,'notes','Additional notes',600,'Any other information',false,true)
+ const actions=node(form,'div','');actions.className='intelActions'
+ const submit=node(actions,'button',entry?'Save changes':'Publish intel');submit.type='submit';submit.className='cta'
+ const cancel=node(actions,'button','Cancel');cancel.type='button';cancel.className='secondaryAction';cancel.onclick=()=>panel.close()
+ form.onsubmit=e=>{
+   e.preventDefault()
+   const fields=form.elements
+   const data={id:entry?.id||'',revision:entry?.revision||0}
+   for(const key of ['title','crew','difficulty','requirements','briefing','reward','notes'])data[key]=fields.namedItem(key).value.trim()
+   if(!data.title||!data.briefing){title.focus();return}
+   submit.disabled=true;send('intelSave',data);setTimeout(()=>submit.disabled=false,4000)
+ }
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0;title.focus()
+}
+function listingsFor(alias){
+ return items.filter(v=>v[0]===1&&v[2]===alias)
+}
+function profileLink(el,alias){
+ if(!/^@Anonymous[0-9]+$/.test(alias))return
+ el.classList.add('profileLink');el.tabIndex=0;el.setAttribute('role','button')
+ el.title='View listings by '+alias
+ el.onclick=e=>{e.stopPropagation();profileTitle.textContent=alias;refreshProfile();userProfile.showModal();userProfile.scrollTop=0}
+ el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();el.click()}}
+}
+function refreshProfile(){
+ const list=listingsFor(profileTitle.textContent)
+ profileCount.textContent=list.length+' active listing'+(list.length===1?'':'s')
+ profileRows.replaceChildren()
+ if(!list.length)node(profileRows,'p','No active listings under this alias.')
+ for(const v of list){
+ const row=node(profileRows,'button','');row.className='listingRow'
+ node(row,'em',v[7]==='wanted'?'Item wanted':'Listing')
+ node(row,'strong',v[1]);node(row,'span',v[3])
+ row.onclick=()=>{userProfile.close();selected='';openListing(v)}
+ }
+}
+function requestAudit(){if(auditAdmin&&!document.body.hidden&&!portal.hidden&&tab===8)send('auditRequest')}
+auditNav.onclick=()=>{if(!auditAdmin)return;auditData=null;auditFilter='All activity';tab=8;search.value='';document.querySelector('.workspace').scrollTop=0;render();requestAudit()}
+setInterval(requestAudit,8000)
+function auditView(){
+ feed.className='auditFeed'
+ const control=node(feed,'div','');control.className='auditControls'
+ const status=node(control,'div','');status.className='auditStatus';status.setAttribute('role','status')
+ const filter=document.createElement('select');filter.className='auditFilter';filter.setAttribute('aria-label','Filter audit activity')
+ for(const name of ['All activity','Access','Market','Dark Chat','Moderation','Heist intel','Aliases','Boards','Store'])filter.add(new Option(name,name))
+ filter.value=auditFilter;filter.onchange=()=>{auditFilter=filter.value;renderAuditRows()};control.append(filter)
+ const list=node(feed,'div','');list.className='auditList';list.setAttribute('aria-label','Audit log entries')
+ renderAuditRows()
+}
+function renderAuditRows(){
+ if(tab!==8||!auditAdmin)return
+ const status=feed.querySelector('.auditStatus'),list=feed.querySelector('.auditList');if(!status||!list)return
+ const previous=list.scrollTop;list.replaceChildren()
+ const entries=auditData?.entries||[]
+ const q=search.value.trim().toLowerCase()
+ const filtered=entries.filter(v=>(auditFilter==='All activity'||v.group===auditFilter)&&[v.action,v.group,v.alias,v.player,v.session,v.detail,new Date(v.time).toLocaleString()].join(' ').toLowerCase().includes(q))
+ channel.textContent='ADMIN ONLY / '+entries.length+' LOG ENTRIES'
+ status.textContent=auditData?filtered.length+' of '+entries.length+' events · '+(auditData.persistent?'Saved history':'Temporary history — storage error')+' · Updated '+new Date(auditData.updated).toLocaleTimeString():'Loading audit history…'
+ const table=node(list,'table','');table.className='auditTable'
+ const head=node(node(table,'thead',''),'tr','');for(const label of ['TIME','CHARACTER / ALIAS','ACTION','DETAILS'])node(head,'th',label)
+ const body=node(table,'tbody','')
+ for(const v of filtered){
+  const row=node(body,'tr','');const time=node(row,'td','');node(time,'strong',new Date(v.time).toLocaleTimeString());node(time,'small',new Date(v.time).toLocaleDateString())
+  const actor=node(row,'td','');node(actor,'strong',v.player);node(actor,'small','@'+v.alias+' · ID '+v.session)
+  const kind=node(row,'td','');node(kind,'strong',v.action);node(kind,'small',v.group)
+  node(row,'td',v.detail)
+ }
+ if(!filtered.length){const empty=node(node(body,'tr',''),'td',auditData?'No matching events.':'Waiting for server…');empty.colSpan=4;empty.className='auditEmpty'}
+ list.scrollTop=previous
+}
+function requestStore(){if(tab===9&&!portal.hidden&&!document.body.hidden)send('storeRequest')}
+function storeView(){
+ feed.className='storeFeed'
+ const bundles=storeData?.bundles||[]
+ channel.textContent='HEIST STORE / '+bundles.filter(b=>b.active).length+' AVAILABLE'
+ const bar=node(feed,'div','');bar.className='storeToolbar'
+ node(bar,'span',storeData?.ready===false?'Store unavailable':storeData?'Pay with Marked Money · Delivery to inventory':'Loading bundles…')
+ const reload=node(bar,'button','Refresh');reload.onclick=requestStore
+ const grid=node(feed,'div','');grid.className='bundleGrid'
+ const q=search.value.trim().toLowerCase()
+ const filtered=bundles.filter(b=>[b.title,b.description,...b.items.map(i=>i.label+' '+i.item)].join(' ').toLowerCase().includes(q))
+ for(const b of filtered){
+  const card=node(grid,'div','');card.className='bundleCard'+(b.active?'':' unavailable')
+  const head=node(card,'div','');head.className='bundleHead'
+  node(head,'em',b.active?'HEIST BUNDLE':'HIDDEN / ADMIN ONLY')
+  node(head,'h2',b.title)
+  if(b.description)node(head,'p',b.description)
+  const list=node(card,'div','');list.className='bundleItems'
+  for(const item of b.items){const row=node(list,'div','');row.className='bundleItem';const art=node(row,'div','');art.className='itemArt';setItemImage(art,item.item);node(row,'span',item.label);node(row,'strong','×'+item.quantity)}
+  const foot=node(card,'div','');foot.className='bundleFoot';const cost=node(foot,'div','');node(cost,'strong',String(b.price));node(cost,'small','Marked Money')
+  const actions=node(foot,'div','');actions.className='bundleButtons'
+  if(b.active){const buy=node(actions,'button','Buy bundle');buy.className='cta';buy.onclick=()=>openBundle(b)}
+  if(storeAdmin){const edit=node(actions,'button','Edit');edit.className='secondaryAction';edit.onclick=()=>editBundle(b)}
+ }
+ if(!filtered.length){const empty=node(grid,'div','');empty.className='empty';node(empty,'strong',storeData?(q?'No matching bundles':'No bundles available'):'Loading…');if(storeAdmin&&!q)node(empty,'span','Create a bundle to stock the store.')}
+}
+function openBundle(b){
+ heading.textContent=b.title;content.replaceChildren();const detail=node(content,'div','');detail.dataset.bundle=b.id
+ node(detail,'em','PURCHASE CONFIRMATION');if(b.description)node(detail,'p',b.description)
+ const list=node(detail,'div','');list.className='bundleItems';for(const i of b.items){const row=node(list,'div','');row.className='bundleItem';const art=node(row,'div','');art.className='itemArt';setItemImage(art,i.item);node(row,'span',i.label);node(row,'strong','×'+i.quantity)}
+ node(detail,'p','Total: '+b.price+' Marked Money items. Items are delivered to your inventory.')
+ const submit=node(detail,'button','Pay '+b.price+' Marked Money');submit.className='cta';submit.onclick=()=>{submit.disabled=true;send('bundleBuy',{id:b.id,revision:b.revision});setTimeout(()=>submit.disabled=false,3500)}
+ const cancel=node(detail,'button','Cancel');cancel.className='secondaryAction';cancel.onclick=()=>panel.close()
+ if(!panel.open)panel.showModal()
+}
+function editBundle(b=null){
+ if(!storeAdmin)return;heading.textContent=b?'Edit bundle':'Create heist bundle';content.replaceChildren()
+ const form=node(content,'form','');form.className='bundleEditor';form.dataset.bundleEdit=b?.id||'new'
+ const field=(name,label,max,kind='input')=>{const wrap=node(form,'label',label);const el=document.createElement(kind);el.name=name;el.maxLength=max;el.value=b?.[name]??'';wrap.append(el);return el}
+ const title=field('title','Bundle name *',64);title.required=true;const desc=field('description','Description',500,'textarea');desc.rows=2
+ const price=field('price','Price in Marked Money *',3);price.type='number';price.min='1';price.max='100';price.step='1';price.required=true;price.value=b?.price||5
+ const activeWrap=node(form,'label','');activeWrap.className='bundleActive';const active=document.createElement('input');active.type='checkbox';active.checked=b?.active??true;activeWrap.append(active,document.createTextNode(' Available for sale'))
+ const chosen=(b?.items||[]).map(i=>({item:i.item,quantity:i.quantity}));const selection=node(form,'div','');selection.className='bundleSelection'
+ const count=node(form,'small','');function drawSelection(){selection.replaceChildren();for(const item of chosen){const row=node(selection,'div','');row.className='bundleEditRow';node(row,'span',catalog.find(c=>c[0]===item.item)?.[1]||item.item);const qty=document.createElement('input');qty.type='number';qty.min='1';qty.max='24';qty.step='1';qty.required=true;qty.value=item.quantity;qty.setAttribute('aria-label','Quantity of '+item.item);qty.oninput=()=>{item.quantity=Number(qty.value);updateCount()};row.append(qty);const del=node(row,'button','Remove');del.type='button';del.onclick=()=>{chosen.splice(chosen.indexOf(item),1);drawSelection()}}if(!chosen.length)node(selection,'small','No bundle items selected.');updateCount()}
+ function updateCount(){count.textContent=chosen.reduce((n,x)=>n+x.quantity,0)+' / 24 total items · '+chosen.length+' / 12 types'}
+ const findWrap=node(form,'label','Find inventory item');const find=document.createElement('input');find.placeholder='Search name or item ID';findWrap.append(find)
+ const select=document.createElement('select');select.size=4;select.setAttribute('aria-label','Inventory item');form.append(select)
+ const add=node(form,'button','+ Add selected item');add.type='button';add.className='secondaryAction';
+ function refill(){select.replaceChildren();const q=find.value.toLowerCase();for(const [id,label] of catalog)if(id!=='markedbills'&&(label+' '+id).toLowerCase().includes(q))select.add(new Option(label+' / '+id,id));select.selectedIndex=-1;add.disabled=true}
+ find.oninput=refill;select.onchange=()=>add.disabled=!select.value;add.onclick=()=>{const item=select.value;if(!item)return;const existing=chosen.find(i=>i.item===item);if(existing){if(existing.quantity<24)existing.quantity++}else if(chosen.length<12)chosen.push({item,quantity:1});drawSelection()};refill();drawSelection()
+ const actions=node(form,'div','');actions.className='intelActions';const submit=node(actions,'button',b?'Save changes':'Publish bundle');submit.type='submit';submit.className='cta';const cancel=node(actions,'button','Cancel');cancel.type='button';cancel.className='secondaryAction';cancel.onclick=()=>panel.close()
+ if(b){const remove=node(actions,'button','Delete bundle');remove.type='button';remove.className='eraseListing';remove.onclick=()=>{if(remove.textContent==='Delete bundle'){remove.textContent='Confirm deletion';return}remove.disabled=true;send('bundleRemove',{id:b.id,revision:b.revision});setTimeout(()=>remove.disabled=false,3000)}}
+ form.onsubmit=e=>{e.preventDefault();const old=form.querySelector('.msg');old?.remove();if(!chosen.length||chosen.some(i=>!Number.isInteger(i.quantity)||i.quantity<1)||chosen.reduce((n,i)=>n+i.quantity,0)>24){node(form,'p','Choose 1–24 valid items.').className='msg';return}submit.disabled=true;send('bundleSave',{id:b?.id||'',revision:b?.revision||0,title:title.value.trim(),description:desc.value.trim(),price:Number(price.value),active:active.checked,items:chosen});setTimeout(()=>submit.disabled=false,3500)}
+ if(!panel.open)panel.showModal();panel.scrollTop=0;title.focus()
+}
+function render(){if(tab===8&&!auditAdmin)tab=1;if(tab!==8)auditData=null;auditNav.hidden=!auditAdmin;auditNav.classList.toggle('active',tab===8);route.textContent='nw://astro.local/'+categories[tab].toLowerCase().replaceAll(' ','-');if(userProfile.open)refreshProfile();viewTitle.textContent=categories[tab];let draft=feed.querySelector('input')?.value||'';tabs.replaceChildren();feed.replaceChildren();[1,9,6,7,5,2,3,4,0].forEach(i=>{let c=categories[i]+(i===6&&unread?' ('+unread+')':'');let a=document.createElement('button');a.dataset.icon=String.fromCodePoint([9638,9671,9678,9776,9734,8982,9676,9993,9638,9637][i]);a.textContent=c;a.className=tab===i?'on':'';a.onclick=()=>{if(i!==6)replying=null;tab=i;document.querySelector('.workspace').scrollTop=0;search.value='';if(i===6)unread=0;render();if(i===9)requestStore()};tabs.append(a)})
+feed.className=tab===1?'market':''
+channel.textContent=tab===1?items.filter(v=>v[0]===1).length+' ACTIVE REQUESTS':tab===6?'PUBLIC CHANNEL':tab===7?threads.length+' CONVERSATIONS':tab===5?items.filter(v=>v[0]===5).length+' HEIST BRIEFINGS':tab===4?'SAVED POSTS':'ASTRO // NETWORK'
+search.placeholder=tab===9?'Search bundles or items...':tab===8?'Search character, alias, action or details...':tab===1?'Search items or buyer handles...':'Search this section'
+document.querySelector('.tools').hidden=tab===6;post.hidden=(tab===5&&!intelAdmin)||(tab===9&&!storeAdmin)||tab===7;post.textContent=tab===9?'+ Create bundle':tab===8?'Refresh logs':tab===5?'+ Add intel':tab===1?'+ Request item':'+ New post'
+if(tab===8)return auditView()
+if(tab===9)return storeView()
+if(tab===6){publicView();if(feed.querySelector('input'))feed.querySelector('input').value=draft;return}
+if(tab===7)return inboxView()
+items.forEach(v=>{if((tab===4?!v[4]:tab&&v[0]!==tab)||![categories[v[0]],v[1],v[2],v[3],v[8]].join(' ').toLowerCase().includes(search.value.toLowerCase()))return;let a=document.createElement('button');for(let [tag,val] of [['em',v[7]==='wanted'?'ITEM WANTED':categories[v[0]].toUpperCase()],['strong',v[1]],['span',v[2]+' // '+v[3].slice(0,58)+(v[3].length>58?'…':'')]]){let e=document.createElement(tag);e.textContent=val;a.append(e)}if(v[0]===1&&tab!==1){const e=a.querySelector('em');e.textContent+=' / '+v[2];profileLink(e,v[2])}if(v[0]===5){
+ const k=Number(v[5].split('-')[1])%3||0
+ const pic=document.createElement('div');pic.className='visual v'+k;pic.innerHTML='<svg viewBox="0 0 260 160" aria-hidden="true">'+illustrations[k]+'</svg>';a.prepend(pic)
+ const meta=v[3].split('\n')[0].split('|');a.querySelector('em').textContent=(meta[1]||'Intel').replace('Difficulty:','').trim()
+ a.querySelector('span').textContent=meta[0];node(a,'div','View briefing').className='tag'
+}
+a.onclick=()=>openListing(v)
+if(tab===1){
+ const card=document.createElement('div');card.className='marketCard'
+ const main=node(card,'button','');main.className='marketMain';main.onclick=()=>openListing(v)
+ const art=node(main,'div','');art.className='itemArt'
+ setItemImage(art,v[8])
+ const info=node(main,'div','');info.className='marketInfo'
+ node(info,'em',v[7]==='wanted'?'Wanted':'Listing')
+ node(info,'strong',v[1]);node(info,'div',v[3]).className='desc'
+ const foot=node(card,'div','');foot.className='marketFoot'
+ const author=node(foot,'button',v[2]);profileLink(author,v[2]);if(!/^@Anonymous[0-9]+$/.test(v[2]))author.disabled=true
+ const view=node(foot,'button',v[6]==='mine'?'Manage listing':'View request');view.className='view';view.onclick=()=>openListing(v)
+ feed.append(card);return
+}
+feed.append(a)})
+if(tab===1&&feed.childElementCount){const head=document.createElement('div');head.className='marketHeader';head.innerHTML='<span>REQUESTED ITEM / DETAILS</span><div><span>ALIAS</span><span>ACTION</span></div>';feed.prepend(head)}
+if(!feed.childElementCount){
+ let empty=node(feed,'div','');empty.className='empty'
+ node(empty,'strong',search.value?'No matches':tab===1?'No open requests':'No posts yet')
+ empty.append(search.value?'Try a different search.':tab===1?'Use Request item to tell buyers and sellers what you need.':'')
+}}
+search.oninput=render
+post.onclick=()=>{
+ if(tab===8){requestAudit();return}
+ if(tab===9){if(storeAdmin)editBundle();return}
+ if(tab===5){if(intelAdmin)editHeist();return}
+
+ content.innerHTML='<form><label>Board<select><option>Black market</option><option>City intel</option><option>Anonymous board</option></select></label><label><span></span><input required maxlength="48"></label><label><span></span><textarea maxlength="600" rows="4"></textarea></label><button class="cta"></button></form>'
+ const form=content.firstChild,[board,title,body,submit]=form.elements,labels=form.querySelectorAll('span')
+ const picker=document.createElement('div')
+ picker.innerHTML='<label>Find item<input type="search" placeholder="Search by name or ID" autocomplete="off"></label><label>Item wanted *<select required size="5" aria-label="Item wanted"></select></label><small></small>'
+ title.parentElement.after(picker)
+ const filter=picker.querySelector('input'),choice=picker.querySelector('select'),hint=picker.querySelector('small')
+ function refresh(){
+ const q=filter.value.trim().toLowerCase()
+ choice.replaceChildren()
+ for(const [id,label] of catalog)if((label+' '+id).toLowerCase().includes(q))choice.add(new Option(label+'  /  '+id,id))
+ choice.selectedIndex=-1
+ hint.textContent=choice.length?choice.length+' matches - select one':'No matches. Try a different search.'
+ submit.disabled=true
+ }
+ filter.oninput=refresh
+ choice.onchange=()=>{submit.disabled=!choice.value;hint.textContent=choice.value?'Selected: '+choice.selectedOptions[0].text:'Choose an item'}
+ board.selectedIndex=tab>=1&&tab<=3?tab-1:0
+ board.onchange=()=>{
+ const wanted=board.selectedIndex===0
+ title.parentElement.hidden=wanted;title.disabled=wanted;picker.hidden=!wanted;filter.disabled=choice.disabled=!wanted
+ filter.value='';if(wanted)refresh();else submit.disabled=false
+ heading.textContent=wanted?'What are you looking for?':'New post'
+ labels[0].textContent=wanted?'Item wanted *':'Subject *'
+ labels[1].textContent=wanted?'Details (optional)':'Message *'
+ title.placeholder=wanted?'e.g. Gallery pass':'Title'
+ title.value='';title.setCustomValidity('')
+ body.required=!wanted;body.placeholder=wanted?'Quantity, budget or trade offer':'Write your RP post'
+ submit.textContent=wanted?'Post request':'Publish'
+ }
+ board.onchange();title.oninput=()=>title.setCustomValidity('')
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const n=board.selectedIndex+1,value=n===1?choice.value:title.value.trim()
+ if(!value||(n===1&&!/[\p{L}\p{N}]/u.test(value))){title.setCustomValidity(n===1?'Enter an item name.':'Enter a subject.');title.reportValidity();return}
+ send('publish',{board:n,item:n===1?value:'',title:value,body:body.value.trim()})
+ }
+ panel.showModal();(board.selectedIndex===0?filter:title).focus()
+}
+reveal.onclick=()=>{pass.type=pass.type==='password'?'text':'password';reveal.textContent=pass.type==='password'?'SHOW':'HIDE'}
+let awaitingLogin=false,loginAttempt=0
+const osDesktop=document.getElementById('osDesktop'),appWindow=document.getElementById('appWindow'),launchNullwire=document.getElementById('launchNullwire'),dockNullwire=document.getElementById('dockNullwire'),desktopExit=document.getElementById('desktopExit'),osClock=document.getElementById('osClock'),browserWindow=document.getElementById('browserWindow'),launchBrowser=document.getElementById('launchBrowser'),dockBrowser=document.getElementById('dockBrowser')
+function updateClock(){if(!document.body.hidden)osClock.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+setInterval(updateClock,15000)
+const autos=document.getElementById('autosWindow'),autoDock=document.getElementById('autosDock')
+let garage=[],ads=[],onlyMine=false,autoTimer
+const autoEl=id=>document.getElementById(id)
+function autoRequest(action='list',data={}){
+ autoEl('autoStatus').textContent=action==='list'?'Checking garage...':'Saving...'
+ clearTimeout(autoTimer)
+ autoTimer=setTimeout(()=>autoEl('autoStatus').textContent='Garage did not respond. Refresh to try again.',8000)
+ send('autos',{action,...data})
+}
+function openAutos(){
+ if(!appWindow.hidden)return send('autosOpen')
+ displayShell('autos')
+}
+autoDock.onclick=()=>autos.hidden?openAutos():displayShell('desktop')
+autoEl('autosLaunch').onclick=openAutos
+autoEl('autoExit').onclick=()=>displayShell('desktop')
+autoEl('autoRefresh').onclick=()=>autoRequest()
+autoEl('autoSearch').oninput=autoRender
+autoEl('autoMine').onclick=()=>{onlyMine=!onlyMine;autoRender()}
+autoEl('autoNew').onclick=()=>autoEdit()
+function autoRender(){
+ const list=autoEl('autoList');list.replaceChildren()
+ const query=autoEl('autoSearch').value.toLowerCase().trim()
+ autoEl('autoMine').textContent=onlyMine?'Show all cars':'My listings'
+ for(const ad of ads){
+  if((onlyMine&&!ad.mine)||!(ad.name+' '+ad.notes).toLowerCase().includes(query))continue
+  const card=node(list,'article','')
+  const top=node(card,'div','');top.className='autoTop'
+  node(top,'em',ad.mine?'Your listing':new Date(ad.posted*1000).toLocaleDateString())
+  node(top,'strong','$'+ad.price.toLocaleString('en-US'))
+  node(card,'h2',ad.name)
+  if(ad.notes)node(card,'p',ad.notes)
+  const bottom=node(card,'div','');bottom.className='autoBottom'
+  node(bottom,'small','Contact in city')
+  node(bottom,'b',ad.contact)
+  if(ad.mine){
+   const edit=node(bottom,'button','Edit');edit.onclick=()=>autoEdit(ad)
+   const remove=node(bottom,'button','Remove')
+   remove.onclick=()=>{if(remove.textContent==='Remove'){remove.textContent='Confirm removal';return}autoRequest('remove',{id:ad.id,revision:ad.revision})}
+  }
+ }
+ if(!list.childElementCount)node(list,'p',query?'No matching cars.':onlyMine?'You have no active listings.':'No cars listed yet.')
+}
+function autoEdit(ad){
+ const available=garage.filter(c=>ad?c.id===ad.id:!ads.some(a=>a.id===c.id))
+ if(!available.length){autoEl('autoStatus').textContent='No unlisted vehicles in your garage.';return}
+ heading.textContent=ad?'Edit listing':'List a car';content.replaceChildren()
+ const f=node(content,'form','');f.dataset.auto='yes'
+ const field=(label,tag)=>node(node(f,'label',label),tag,'')
+ const car=field('Your vehicle','select')
+ for(const c of available)car.add(new Option(c.name+' / '+c.plate,c.id))
+ car.disabled=!!ad
+ const price=field('Asking price ($)','input');price.type='number';price.min=1;price.max=999999999;price.required=true;price.value=ad?.price||''
+ const contact=field('Public in-city contact','input');contact.placeholder='Character phone number or handle';contact.required=true;contact.maxLength=60;contact.value=ad?.contact||''
+ const notes=field('Details (optional)','textarea');notes.rows=3;notes.maxLength=300;notes.value=ad?.notes||''
+ node(f,'small','Listing only. Arrange the sale in city.')
+ const submit=node(f,'button',ad?'Save changes':'Publish listing');submit.className='cta'
+ f.onsubmit=e=>{e.preventDefault();autoRequest('save',{id:car.value,revision:ad?.revision||0,price:Number(price.value),contact:contact.value.trim(),notes:notes.value.trim()})}
+ panel.showModal()
+}
+function autoResult(data){
+ if(autos.hidden)return
+ clearTimeout(autoTimer)
+ if(data.market){ads=Object.values(data.market);garage=Object.values(data.cars);autoRender()}
+ autoEl('autoStatus').textContent=data.error||data.message||''
+ if(panel.open&&content.querySelector('[data-auto]')){
+  if(data.message){panel.close();autoEl('autoSearch').value='';autoRender()}
+  else if(data.error){const m=content.querySelector('.msg')||node(content,'p','');m.className='msg';m.textContent=data.error}
+ }
+}
+
+function displayShell(mode){
+ autos.hidden=mode!=="autos";autoDock.classList.toggle("active",!autos.hidden);clearTimeout(autoTimer);garage=[];ads=[];onlyMine=false;autoEl("autoList").replaceChildren();autoEl("autoSearch").value="";
+ const appOpen=mode==='nullwire',browserOpen=mode==='browser';if(!browserOpen){readerToken='';browserPage.replaceChildren()}osDesktop.hidden=appOpen||browserOpen||!autos.hidden;appWindow.hidden=!appOpen;browserWindow.hidden=!browserOpen;dockNullwire.classList.toggle('active',appOpen);dockBrowser.classList.toggle('active',browserOpen);dockNullwire.title=appOpen?'Close NULLWIRE and return to desktop':'Open NULLWIRE';dockBrowser.title=browserOpen?'Close Astro Browser':'Open Astro Browser';dockNullwire.setAttribute('aria-label',dockNullwire.title);dockBrowser.setAttribute('aria-label',dockBrowser.title);dockNullwire.setAttribute('aria-pressed',String(appOpen));dockBrowser.setAttribute('aria-pressed',String(browserOpen));updateClock()
+ if(!document.body.hidden){if(appOpen){draw();pass.focus()}else if(browserOpen){renderBrowser();browserAddress.focus()}else if(!autos.hidden)autoRequest();else launchNullwire.focus()}
+}
+function launchApp(){if(document.body.hidden||!appWindow.hidden)return;awaitingLogin=false;gate.hidden=false;portal.hidden=true;displayShell('nullwire')}
+launchNullwire.onclick=launchApp
+dockNullwire.onclick=()=>{if(appWindow.hidden)launchApp();else send('desktop')}
+desktopExit.onclick=()=>send('close')
+const browserBack=document.getElementById('browserBack'),browserForward=document.getElementById('browserForward'),browserRefresh=document.getElementById('browserRefresh'),browserHome=document.getElementById('browserHome'),browserClose=document.getElementById('browserClose'),browserAddress=document.getElementById('browserAddress'),browserAddressForm=document.getElementById('browserAddressForm'),browserPage=document.getElementById('browserPage'),browserTabTitle=document.getElementById('browserTabTitle'),browserStatusText=document.getElementById('browserStatusText')
+const astroRoot='https://www.astroroleplay.net/',astroHomepage=astroRoot+'llms.txt'
+function astroWebsiteAddress(input){
+ const raw=String(input||'').trim();if(!raw)return null
+ let url;try{url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw)?raw:'https://'+raw)}catch{return null}
+ if(!['https:','http:'].includes(url.protocol)||!['www.astroroleplay.net','astroroleplay.net'].includes(url.hostname)||url.port||url.username||url.password)return null
+ return astroRoot.slice(0,-1)+url.pathname+url.search+url.hash
+}
+const localPages=[
+ {key:'website',title:'Astro Roleplay',address:astroHomepage,description:'Official city website and rulebook.',keywords:'astro roleplay website official rules rulebook guide'},
+ {key:'city',title:'Astro City Portal',address:'astro://city',description:'Browse the city’s local network and roleplay resources.',keywords:'city astro district five portal network home'},
+ {key:'directory',title:'City Directory',address:'astro://directory',description:'Find the available local sites and applications.',keywords:'directory apps application site local links'},
+ {key:'help',title:'Workstation Help',address:'astro://help',description:'Learn how to navigate the desktop and use local addresses.',keywords:'help browser desktop settings navigate'},
+ {key:'nullwire',title:'NULLWIRE',address:'nw://astro.local/access',description:'Restricted network access. Authentication required.',keywords:'nullwire dark web heist market chat private restricted'}
+]
+let browserHistory=[{key:'website',address:astroHomepage}],browserIndex=0
+function resetBrowser(){browserHistory=[{key:'website',address:astroHomepage}];browserIndex=0}
+function browserRoute(input){
+ const raw=String(input||'').trim().slice(0,300),q=raw.toLowerCase().replace(/\/+$/,'')
+ const site=astroWebsiteAddress(raw);if(site)return {key:'website',address:site}
+ if(!q||['astro','astro:','astro://home','home','astro://'].includes(q))return {key:'home',address:'astro://home'}
+ if(['nullwire','nullwire.local','astro://nullwire','nw://astro.local','nw://astro.local/access'].includes(q)||/^nw:\/\/astro\.local\//.test(q))return {key:'nullwire',address:'nw://astro.local/access'}
+ const page=localPages.find(p=>p.address===q);if(page)return {key:page.key,address:page.address}
+ if(q.startsWith('astro://search?q=')){let term=raw.slice('astro://search?q='.length);try{term=decodeURIComponent(term)}catch{};return {key:'search',address:'astro://search?q='+encodeURIComponent(term),query:term}}
+ if(q.startsWith('astro://')||q.startsWith('nw://'))return {key:'missing',address:raw}
+ if(/^[a-z][a-z0-9+.-]*:/i.test(raw)||/^www\./i.test(raw)||/^[^\s/]+\.[a-z]{2,}(?:[/?#]|$)/i.test(raw))return {key:'external',address:raw}
+ return {key:'search',address:'astro://search?q='+encodeURIComponent(raw),query:raw}
+}
+function navigateBrowser(raw){
+ const page=browserRoute(raw),current=browserHistory[browserIndex];if(current?.address===page.address&&current?.key===page.key){renderBrowser();return}
+ browserHistory=browserHistory.slice(0,browserIndex+1);browserHistory.push(page);if(browserHistory.length>50)browserHistory.shift();browserIndex=browserHistory.length-1;renderBrowser()
+}
+function launchBrowserApp(){if(document.body.hidden)return;if(!appWindow.hidden){send('browser');return}displayShell('browser')}
+function closeBrowser(){displayShell('desktop')}
+launchBrowser.onclick=launchBrowserApp;dockBrowser.onclick=()=>{if(browserWindow.hidden)launchBrowserApp();else closeBrowser()};browserClose.onclick=closeBrowser
+browserBack.onclick=()=>{if(browserIndex>0){browserIndex--;renderBrowser()}};browserForward.onclick=()=>{if(browserIndex<browserHistory.length-1){browserIndex++;renderBrowser()}};browserRefresh.onclick=renderBrowser;browserHome.onclick=()=>navigateBrowser(astroHomepage)
+browserAddressForm.onsubmit=e=>{e.preventDefault();navigateBrowser(browserAddress.value)}
+function siteCard(parent,page){const b=node(parent,'button','');b.className='browserSite';const symbol=node(b,'span',page.key==='nullwire'?'N':page.key==='city'?'A':page.key==='directory'?'∷':'?');symbol.className='browserSiteIcon'+(page.key==='nullwire'?' restricted':'');const text=node(b,'div','');node(text,'strong',page.title);node(text,'small',page.address);node(text,'p',page.description);b.onclick=()=>navigateBrowser(page.address);return b}
+function browserSearch(parent,value=''){
+ const form=node(parent,'form','');form.className='browserSearch';const input=node(form,'input','');input.type='search';input.value=value;input.placeholder='Search local sites';input.setAttribute('aria-label','Search local sites');const go=node(form,'button','Search');go.type='submit';form.onsubmit=e=>{e.preventDefault();navigateBrowser(input.value)}
+}
+let readerToken='',readerURL='',readerHasContent=false,readerLive=false,readerFinished=false
+let offlineSitePromise=null
+function savedPage(url){const path=new URL(url).pathname.replace(/\/+$/,'')||'/';return path==='/'?'/welcome-to-astro-roleplay.md':path==='/llms.txt'||path.endsWith('.md')?path:path+'.md'}
+function readSavedPages(){if(!offlineSitePromise)offlineSitePromise=fetch('site-cache.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Cache unavailable');return r.json()}).catch(()=>({pages:{}}));return offlineSitePromise}
+function readerText(raw){
+ return String(raw||'').replace(/&#(x[\da-f]+|\d+);/gi,(_,n)=>{const v=parseInt(n.replace(/^x/i,''),/^x/i.test(n)?16:10);return v>0&&v<=1114111?String.fromCodePoint(v):''})
+ .replace(/&(amp|lt|gt|quot|apos|nbsp|rsquo|lsquo|mdash|ndash);/gi,(_,n)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:"'",lsquo:"'",mdash:'—',ndash:'–'})[n.toLowerCase()])
+ .replace(/<[^>]*>/g,'').replace(/!?\[([^\]]*)\]\([^)]+\)/g,'$1').replace(/(?:https?:\/\/|www\.)[^\s<>]+/gi,'').replace(/\*{2,}|__|~~|\x60|\\/g,'').replace(/\*([^*\n]+)\*/g,'$1').replace(/\s+/g,' ').trim()
+}
+function publicAddress(raw){
+ const u=new URL(raw)
+ if(u.pathname==='/llms.txt'||u.pathname==='/welcome-to-astro-roleplay.md')u.pathname='/'
+ else u.pathname=u.pathname.replace(/\.md$/i,'')
+ return u.href
+}
+function openReaderURL(url){
+ if(typeof window.invokeNative==='function')window.invokeNative('openUrl',url)
+ else window.open(url,'_blank','noopener,noreferrer')
+}
+let documentLinks=[]
+function captureLinks(text,base){
+ documentLinks=[]
+ function keep(label,href){
+  let url
+  try{url=new URL(href.replace(/&amp;/g,'&'),base)}catch{return label}
+  if(url.protocol!=='https:'||url.username||url.password||url.port)return label
+  const local=['www.astroroleplay.net','astroroleplay.net'].includes(url.hostname)
+  if(!local&&!['discord.gg','discord.com','medal.tv','steelseries.com','go.overwolf.com','astro-rp.tebex.io'].includes(url.hostname))return label
+  if(url.pathname.includes('~gitbook')||url.pathname.endsWith('/llms.txt'))return label
+  const i=documentLinks.push({label:readerText(label)||url.hostname,href:url.href,local})-1
+  return '@@NWLINK'+i+'@@'
+ }
+ return text.replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,(_,href,label)=>keep(label,href)).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/gi,(_,label,href)=>keep(label,href))
+}
+function readerInline(parent,text){
+ const parts=text.split(/@@NWLINK(\d+)@@/g)
+ parts.forEach((value,i)=>{
+  if(!(i%2)){parent.append(document.createTextNode(value));return}
+  const link=documentLinks[Number(value)];if(!link)return
+  const button=node(parent,'button',link.label+(link.local?'':' ↗'))
+  button.className='readerLink';button.title=link.href
+  button.onclick=()=>link.local?navigateBrowser(link.href):openReaderURL(link.href)
+ })
+}
+
+function extractPictures(body,pictures){
+ function picture(raw,label=''){
+  try{
+   const u=new URL(raw.replace(/&amp;/gi,'&'))
+   if(u.protocol!=='https:'||u.username||u.password||u.port||!['902207414-files.gitbook.io','www.astroroleplay.net','cdn.discordapp.com'].includes(u.hostname))return ''
+   if(!/\.(png|jpe?g|gif|webp|avif)$/i.test(decodeURIComponent(u.pathname)))return ''
+   const caption=readerText(label)
+   pictures.push({url:u.href,caption:/\.(png|jpe?g|gif|webp|avif)$/i.test(caption)?'':caption})
+   return '\n@@ASTROIMAGE'+(pictures.length-1)+'@@\n'
+  }catch{return ''}
+ }
+ return body.replace(/<table\b[^>]*data-view="cards"[^>]*>([\s\S]*?)<\/table>/gi,(_,table)=>{
+  return Array.from(table.matchAll(/<tr>([\s\S]*?)<\/tr>/gi),m=>{
+   const cells=Array.from(m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi),x=>x[1])
+   if(!cells.length)return ''
+   const src=cells.at(-1).match(/href="([^"]+)"/i)?.[1]
+   return '\n### '+readerText(cells[1])+'\n'+(src?picture(src):'')
+  }).join('\n')
+ }).replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>[^<]*\.(?:png|jpe?g|gif|webp|avif)\s*<\/a>/gi,(_,src)=>picture(src))
+ .replace(/<\/?figure\b[^>]*>/gi,'\n')
+ .replace(/<img\b[^>]*src=["']([^"']+)["'][^>]*>/gi,(_,src)=>picture(src))
+ .replace(/!\[([^\]]*)\]\((https:\/\/[^\s]+?)\)(?=\s|$)/gi,(_,alt,src)=>/^:.*:$/.test(alt)?'':picture(src,alt))
+}
+function showPicture(parent,item){
+ if(!item)return
+ const img=document.createElement('img')
+ img.className='rulePicture';img.referrerPolicy='no-referrer';img.alt=item.caption;img.hidden=true
+ img.onload=()=>{img.hidden=false};img.onerror=()=>img.remove()
+ parent.append(img);img.src=item.url
+}
+
+function cleanDocument(text){
+ return String(text).replace(/<!--[\s\S]*?-->/g,'').replace(/<(figure|script|style|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
+ .replace(/\{%[\s\S]*?%\}/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/<br\s*\/?>|<\/(?:p|div|li)>/gi,'\n')
+ .split(/\r?\n/).map(line=>{
+ if(/^\s*>\s*(?:Agents can|For the complete documentation|To ask a question)/i.test(line)||/gitbook\/mcp|^#{1,6}\s+Ask a question/i.test(line))return ''
+ const title=/^\s*<mark\b.*<\/mark>\s*\\?\s*$/i.test(line)
+ const t=readerText(line)
+ return !t||/^[#>*\s-]+$/.test(t)?'':(title?'### ':'')+t
+ }).join('\n')
+}
+function discordSection(parent){
+ const section=node(parent,'section','');section.className='astroCommunity'
+ const info=node(section,'div','');node(info,'strong','Astro RP Discord');node(info,'p','Get city updates, find events and open support tickets.')
+ const join=node(section,'button','Join Discord ↗');join.type='button';join.onclick=()=>openReaderURL('https://discord.gg/astroroleplay')
+}
+function renderDirectory(parent,body){
+ parent.replaceChildren();node(parent,'h1','Astro Roleplay Rulebook');discordSection(parent)
+ const grid=node(parent,'div','');grid.className='ruleGrid'
+ readSavedPages().then(cache=>{
+ if(!grid.isConnected)return
+ const seen=new Set()
+ for(const line of body.split(/\r?\n/)){
+ const match=line.match(/^\s*[-*]\s+\[([^\]]+)\]\(([^)]+)\)/)
+ if(!match)continue
+ const url=astroWebsiteAddress(match[2]);if(!url)continue
+ const key=savedPage(url)
+ if(seen.has(key)||!cache.pages?.[key]?.body?.trim())continue
+ seen.add(key)
+ const button=node(grid,'button',readerText(match[1]));button.onclick=()=>navigateBrowser(url)
+ }
+ if(!seen.size)node(grid,'p','No saved chapters available. Open the official website externally to read the rulebook.')
+ })
+}
+
+function renderPublicMarkdown(parent,body,base){
+ if(savedPage(base)==='/llms.txt')return renderDirectory(parent,body)
+ const pictures=[];body=cleanDocument(captureLinks(extractPictures(body,pictures),base))
+ parent.replaceChildren();const lines=String(body).replace(/\r\n/g,'\n').split('\n');let list=null,listType='',codeBlock=null,paragraph='',frontmatter=lines[0]?.trim()==='---',headerSeen=false
+ function flush(){if(paragraph.trim()){const p=node(parent,'p','');readerInline(p,paragraph.trim(),base)}paragraph=''}
+ function endList(){list=null;listType=''}
+ for(let i=0;i<lines.length;i++){
+  const raw=lines[i],line=raw.trim()
+  const imageLine=line.match(/^@@ASTROIMAGE(\d+)@@$/)
+  if(imageLine){flush();endList();showPicture(parent,pictures[Number(imageLine[1])]);continue}
+  if(frontmatter){if(i>0&&line==='---')frontmatter=false;continue}
+  if(/^```/.test(line)){flush();endList();if(codeBlock)codeBlock=null;else codeBlock=node(parent,'pre','');continue}
+  if(codeBlock){codeBlock.textContent+=raw+'\n';continue}
+  if(!line){flush();endList();continue}
+  if(/^\{%|^\{:\s|^:::\s|^<!--/.test(line))continue
+  const h=line.match(/^(#{1,6})\s+(.+)$/)
+  if(h){flush();endList();const title=node(parent,h[1].length===1&&!headerSeen?'h1':h[1].length<=2?'h2':'h3','');readerInline(title,h[2],base);headerSeen=true;continue}
+  if(/^---+$/.test(line)||/^\*\*\*+$/.test(line)){flush();endList();node(parent,'hr','');continue}
+  const li=line.match(/^([-*+]\s+|\d+\.\s+)(.+)$/)
+  if(li){flush();const kind=/^\d/.test(li[1])?'ol':'ul';if(listType!==kind){list=node(parent,kind,'');listType=kind}readerInline(node(list,'li',''),li[2],base);continue}
+  if(line.startsWith('>')){flush();endList();readerInline(node(parent,'blockquote',''),line.replace(/^>\s*/,''),base);continue}
+  if(line.startsWith('|')&&line.endsWith('|')){flush();endList();if(!/^\|[\s:|-]+\|$/.test(line)){const row=node(parent,'div','');row.className='readerTableRow';for(const cell of line.slice(1,-1).split('|'))readerInline(node(row,'span',''),cell.trim(),base)}continue}
+  endList();paragraph+=(paragraph?' ':'')+line
+ }
+ flush();if(savedPage(base)==='/welcome-to-astro-roleplay.md')discordSection(parent);if(!parent.childElementCount)node(parent,'p','No readable text was returned by this page.')
+}
+function showReaderFallback(article,url,error){
+ article.replaceChildren();node(article,'h1','Astro Roleplay');node(article,'p',error);discordSection(article);const nav=node(article,'div','');nav.className='readerQuickLinks';for(const [label,href] of [['Welcome page',astroRoot],['General rules',astroRoot+'rp-rules/general-rules'],['Website directory',astroHomepage]]){const b=node(nav,'button',label);b.onclick=()=>navigateBrowser(href)}
+}
+function loadReader(article,status,url){
+ readerURL=url;const token=Date.now()+'-'+Math.random().toString(36).slice(2);readerToken=token;readerHasContent=false;readerLive=false;readerFinished=false;
+ status.textContent='Local view · checking website';showReaderFallback(article,url,'Choose a city page below. The browser is checking the official site in the background.');
+ const key=savedPage(url);readSavedPages().then(data=>{if(readerToken!==token||browserWindow.hidden||readerLive)return;const page=data?.pages?.[key];if(page&&typeof page.body==='string'&&page.body.trim()){readerHasContent=true;renderPublicMarkdown(article,page.body,url);status.textContent=readerFinished?'Saved official page · Offline':'Saved official page · Checking for updates'}});
+ const path=new URL(url).pathname;send('siteRead',{token,path}).catch(()=>{if(readerToken===token&&!browserWindow.hidden){readerFinished=true;status.textContent=readerHasContent?'Saved official page · Offline':'Local view · Website unavailable';if(!readerHasContent)showReaderFallback(article,url,'The official site reader could not start. Use an external link or download the site cache.')}});
+ setTimeout(()=>{if(readerToken===token&&!browserWindow.hidden&&!readerFinished){readerFinished=true;status.textContent=readerHasContent?'Saved official page · Offline':'Local view · Website unavailable';if(!readerHasContent)showReaderFallback(article,url,'The live website did not respond. Use the site download command to save its public pages, or open it externally.')}},6500)
+}
+function receiveReader(payload){
+ let result;try{result=typeof payload==='string'?JSON.parse(payload):payload}catch{return}
+ if(!result||result.token!==readerToken||browserWindow.hidden||document.body.hidden)return
+ const article=browserPage.querySelector('.readerArticle'),status=browserPage.querySelector('.readerStatus');if(!article||!status)return;readerFinished=true
+ if(!result.ok||typeof result.body!=='string'){status.textContent=readerHasContent?'Saved official page · Offline':'Local view · Website unavailable';if(!readerHasContent)showReaderFallback(article,readerURL,result.error||'The public website document was unavailable.');return}
+ readerLive=true;readerHasContent=true;status.textContent='Official website · Reader view'+(result.cached?' · Cached':'')+(result.truncated?' · Partial page':'');renderPublicMarkdown(article,result.body,readerURL);if(result.truncated)node(article,'p','This page is too large for the in-city reader. Open the official website externally for the full page.')
+}
+function renderBrowser(){
+ readerToken='';
+ const page=browserHistory[browserIndex]||browserHistory[0];browserAddress.value=page.address;browserBack.disabled=browserIndex===0;browserForward.disabled=browserIndex>=browserHistory.length-1;browserPage.replaceChildren();browserPage.scrollTop=0;browserStatusText.textContent=page.key==='website'?'Official Astro website':page.key==='external'?'External site blocked':page.key==='missing'?'Address not found':page.key==='nullwire'?'Private node':'Local page';const section=node(browserPage,'div','');section.className='browserContent'
+ const meta=localPages.find(x=>x.key===page.key);browserTabTitle.textContent=page.key==='website'?'Astro Roleplay':meta?.title||(page.key==='home'?'New tab':page.key==='search'?'Search results':'Page unavailable')
+ if(page.key==='website'){
+   section.className='browserContent browserRemote';const url=astroWebsiteAddress(page.address)||astroHomepage;const bar=node(section,'div','');bar.className='browserWebsiteBar';const status=node(bar,'span','Loading official page…');status.className='readerStatus';status.setAttribute('role','status');const actions=node(bar,'div','');const open=node(actions,'button','Open website externally');open.onclick=()=>openReaderURL(publicAddress(url));const local=node(actions,'button','Local directory');local.onclick=()=>navigateBrowser('astro://home');const article=node(section,'article','');article.className='readerArticle';loadReader(article,status,url);return
+ }
+ if(page.key==='home'){
+   section.classList.add('browserHomePage');const brand=node(section,'div','');brand.className='browserHomeBrand';node(brand,'span','').className='browserGlobe homeGlobe';node(brand,'h1','Astro Browser');node(section,'p','Search the local city network.');browserSearch(section);const grid=node(section,'div','');grid.className='browserLinks';for(const p of localPages)siteCard(grid,p);return
+ }
+ if(page.key==='search'){
+   node(section,'h1','Search results');browserSearch(section,page.query);const terms=page.query.toLowerCase().split(/\s+/).filter(Boolean);const results=localPages.filter(p=>terms.every(t=>[p.title,p.description,p.address,p.keywords].join(' ').toLowerCase().includes(t)));node(section,'p',results.length+' local result'+(results.length===1?'':'s'));const list=node(section,'div','');list.className='browserResults';for(const r of results)siteCard(list,r);if(!results.length)node(section,'p','No matching sites. Try a different search.');return
+ }
+ if(page.key==='nullwire'){
+   section.classList.add('browserPrivate');node(section,'div','N').className='privateBrowserMark';node(section,'h1','NULLWIRE');node(section,'p','Private node. Authenticate in the NULLWIRE application.');const open=node(section,'button','Open NULLWIRE');open.className='browserPrimary';open.onclick=launchApp;return
+ }
+ if(page.key==='city'||page.key==='directory'){
+   node(section,'h1',meta.title);node(section,'p',meta.description);const list=node(section,'div','');list.className='browserResults';for(const p of localPages.filter(p=>p.key!==page.key))siteCard(list,p);return
+ }
+ if(page.key==='help'){
+   node(section,'h1','Workstation Help');node(section,'p','Use the address bar to visit local Astro sites or search the local directory. Use the back, forward, refresh and home buttons to navigate.');node(section,'p','The NULLWIRE app requires its own password. Browser access does not sign you into NULLWIRE.');node(section,'p','The browser supports the official Astro Roleplay website and local Astro sites. Other external addresses are not available.');const back=node(section,'button','Return to home');back.className='browserPrimary';back.onclick=()=>navigateBrowser('astro://home');return
+ }
+ node(section,'h1',page.key==='external'?'External site unavailable':'Local address not found');node(section,'p',page.key==='external'?'This in-game browser only opens the official Astro Roleplay website and local Astro sites.':'Check the address, or search the local site directory.');node(section,'code',page.address);const home=node(section,'button','Return to home');home.className='browserPrimary';home.onclick=()=>navigateBrowser('astro://home')
+}
+auth.onsubmit=e=>{e.preventDefault();if(appWindow.hidden||awaitingLogin)return;awaitingLogin=true;const attempt=++loginAttempt;send('login',{password:pass.value});pass.value='';setTimeout(()=>{if(attempt===loginAttempt&&!gate.hidden)awaitingLogin=false},5000)}
+quit.onclick=()=>send('desktop');lock.onclick=()=>send('logout')
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.open&&!userProfile.open){e.preventDefault();if(!autos.hidden)displayShell('desktop');else if(!browserWindow.hidden)closeBrowser();else send(appWindow.hidden?'close':'desktop')}})
+window.addEventListener('message',event=>{
+ // FiveM resource pages can live inside a parent CEF frame. Accept that game bridge, never child frames.
+ const source=event.source
+ if(source&&source!==window&&source!==window.parent&&source!==window.top)return
+ const m=event.data;if(!m||typeof m!=='object'||typeof m.action!=='string')return
+ if(['open','hide','desktop','appLogout','browser','autos'].includes(m.action)){
+ const closed=m.action==='hide';document.body.hidden=closed;document.documentElement.classList.toggle('nw-closed',closed);
+ // Apply visibility immediately, before clearing any session state.
+ awaitingLogin=false;loginAttempt++;
+ userProfile.close();profileRows.replaceChildren();profileTitle.textContent='';intelAdmin=false;moderate=false;auditAdmin=false;auditData=null;auditFilter='All activity';storeAdmin=false;storeData=null;auditNav.hidden=true;ping.hidden=true;replying=null;panel.close();threads=[];lines=[];aliasName='';unread=0;selected='';items=[];feed.replaceChildren();content.replaceChildren();tab=1;search.value=pass.value=err.textContent=notice.textContent='';pass.type='password';reveal.textContent='SHOW';document.querySelector(".screen").scrollTop=0;gate.hidden=false;portal.hidden=true;statusText.textContent='LOCKED';route.textContent='nw://astro.local/access';document.body.hidden=m.action==='hide';document.documentElement.classList.toggle('nw-closed',document.body.hidden);if(m.action==='open'||m.action==='hide')resetBrowser();displayShell(m.action==='autos'?'autos':m.action==='appLogout'?'nullwire':m.action==='browser'?'browser':'desktop');return}
+ if(m.action==='autosResult'){autoResult(m.payload);return}
+ if(m.action==='siteResult'){if(!document.body.hidden&&!browserWindow.hidden)receiveReader(m.payload);return}
+ if(document.body.hidden||appWindow.hidden)return
+ if(portal.hidden&&!awaitingLogin)return
+ if(m.action==='renamed'){aliasName=m.payload;showAlias();if(heading.textContent==='Change alias')panel.close();notice.textContent='New alias: @'+aliasName;return}
+if(m.action==='identity'){
+ let info=JSON.parse(m.payload);if(info.catalog)catalog=info.catalog;intelAdmin=info.intelAdmin===true;moderate=info.moderate===true;auditAdmin=info.auditAdmin===true;storeAdmin=info.storeAdmin===true;auditNav.hidden=!auditAdmin;aliasName=info.name;lines=info.lines
+ aliasPrice=info.price;showAlias()
+ if(!portal.hidden)render();return
+}
+if(m.action==='storeData'){
+ const data=JSON.parse(m.payload);storeData=data;storeAdmin=data.admin===true
+ const editor=content.querySelector('[data-bundle-edit]')?.dataset.bundleEdit
+ if(data.ack&&panel.open&&(editor==='new'||editor===data.ack))panel.close()
+ if(data.ack)notice.textContent=data.operation==='removed'?'Bundle deleted.':'Bundle saved.'
+ if(tab===9)render();return
+}
+if(m.action==='bundlePurchased'){
+ const data=JSON.parse(m.payload);if(content.querySelector('[data-bundle]')?.dataset.bundle===data.id)panel.close();notice.textContent=data.title+' purchased for '+data.price+' Marked Money. Items delivered.';return
+}
+if(m.action==='auditData'){
+ const data=JSON.parse(m.payload)
+ if(!data.allowed){auditAdmin=false;auditData=null;auditNav.hidden=true;if(tab===8){tab=1;search.value='';notice.textContent='Administrator log access denied.';render()}return}
+ if(auditAdmin&&tab===8&&!portal.hidden){auditData=data;renderAuditRows()}
+ return
+}
+if(m.action==='ping'){
+  const info=m.payload
+  clearTimeout(pingTimer);ping.dataset.message=info.id;ping.hidden=false;ping.textContent='@'+info.sender+' replied to you · View in Dark Chat'
+  ping.onclick=()=>{ping.hidden=true;tab=6;unread=0;render();const r=Array.from(feed.querySelectorAll('.history p'))[lines.findIndex(x=>x[3]===info.id)];r?.scrollIntoView({block:'center'})}
+  pingTimer=setTimeout(()=>ping.hidden=true,8000);return
+ }
+ if(m.action==='intelSync'){
+ const data=JSON.parse(m.payload)
+ const stars=JSON.parse(localStorage.nwStars||'[]')
+ items=(Array.isArray(data.rows)?data.rows:[]).map(v=>{v[4]=stars.includes(v[5]);return v}).concat(items.filter(v=>v[0]!==5))
+ if(data.operation==='removed')save()
+ const editor=content.querySelector('[data-intel-edit]')?.dataset.intelEdit
+ const viewed=content.querySelector('[data-intel-detail]')?.dataset.intelDetail
+ if(panel.open){
+   if(data.actor&&((data.operation==='saved'&&(editor==='new'||editor===data.id))||(data.operation==='removed'&&viewed===data.id)))panel.close()
+   else if(viewed===data.id){const updated=items.find(v=>v[0]===5&&v[5]===data.id);if(updated)openHeist(updated);else panel.close()}
+ }
+ if(data.actor)notice.textContent=data.operation==='removed'?'Heist intel removed.':'Heist intel saved.'
+ if(tab!==6)render()
+ return
+}
+if(m.action==='listingRemoved'){
+ const id=m.payload
+ if(content.querySelector('[data-listing]')?.dataset.listing===id)panel.close()
+ items=items.filter(v=>v[5]!==id);if(userProfile.open)refreshProfile()
+ save()
+ if(tab!==6)render()
+ return
+}
+if(m.action==='removed'){
+ const id=m.payload
+ lines=lines.filter(row=>row[3]!==id)
+ for(const row of lines)if(row[4]?.[3]===id)row[4]=null
+ if(replying?.[3]===id)replying=null
+ else if(replying?.[4]?.[3]===id)replying[4]=null
+ if(ping.dataset.message===id)ping.hidden=true
+ if(tab===6){const box=feed.querySelector('.history'),pos=box.scrollTop
+ historyView(box,lines.map(x=>['@'+x[0],x[1],x[2],x]));box.scrollTop=pos;quotePreview()}
+ return
+}
+if(m.action==='public'){
+ const row=JSON.parse(m.payload);lines.push(row);if(lines.length>100)lines.shift()
+ if(tab===6){historyView(feed.querySelector('.history'),lines.map(x=>['@'+x[0],x[1],x[2],x]));if(row[0]===aliasName&&feed.querySelector('input')?.value.trim()===row[1]){feed.querySelector('input').value='';replying=null;quotePreview()}}
+ else {unread++;render()}return
+}
+if(m.action==='inbox'){
+ let data=JSON.parse(m.payload);threads=data.list
+ const t=threads.find(x=>x.id===(data.ack||selected))
+ if(t&&panel.open&&content.querySelector('.history')){
+ if(data.ack)direct(t)
+ else historyView(content.querySelector('.history'),t.lines.map(x=>[x[0]?'You':t.role,x[1],x[2]]))
+ }
+ if(tab===7)render();return
+}
+if(m.action==='error'){if(portal.hidden)awaitingLogin=false;if(panel.open){let msg=panel.querySelector('.msg')||document.createElement('p');msg.className='msg';msg.textContent=m.payload;content.append(msg)}else if(portal.hidden)err.textContent=m.payload;else notice.textContent=m.payload;return}
+ if(['board','posted'].includes(m.action)){
+ if(m.action==='posted'){panel.close();tab=m.payload.find(v=>v[0]!==5)?.[0]||0;search.value=''}
+ let stars=JSON.parse(localStorage.nwStars||'[]')
+ items=(Array.isArray(m.payload)?m.payload:[]).map(v=>{v[4]=stars.includes(v[5]);return v})
+ awaitingLogin=false;gate.hidden=true;portal.hidden=false;statusText.textContent='ONLINE';render();draw()
+ }
+})
+const skull=['0000011111100000','0001111111111000','0011111111111100','0111111111111110','1111111111111111','1111111111111111','1111111111111111','1100011111100011','1100000110000011','1100000110000011','0110011001100110','0111111001111110','0001111111111000','0001101101101000','0001101101101000','0000101101100000'];
+let tick=0;
+function draw(){if(document.body.hidden||appWindow.hidden)return;let target=gate.hidden?signal:art,ctx=target.getContext('2d'),w=target.clientWidth,h=target.clientHeight,m=innerWidth<=760&&!gate.hidden;if(!w||!h)return;target.width=w*2;target.height=h*2;ctx.scale(2,2);let x=gate.hidden?w*.68:w/2,y=h/2,r=m?69:Math.min(h*.37,w*.34);let g=ctx.createRadialGradient(x,y,0,x,y,r*1.9);g.addColorStop(0,'#4a2279');g.addColorStop(1,'#120a20');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.font='12px monospace';for(let a=0;a<w;a+=14)for(let b=0;b<(m?178:h);b+=15){let k=(b-tick*15+a*91+9000)%330;ctx.fillStyle='rgba(127,53,243,'+((m?1:.65)*(k<20?.85:.23))+')';ctx.fillText('01ABCDEF'[Math.floor(Math.random()*8)],a,b)}
+let u=r/8;ctx.strokeStyle='#d4acff66';ctx.beginPath();ctx.arc(x,y,r*1.19,0,7);ctx.stroke();ctx.font='bold '+u*.55+'px monospace';for(let j=0;j<48;j++){let shift=Math.random()<.07?u*.6:0;for(let a=0;a<48;a++){if(skull[j/3|0][a/3|0]!='1')continue;ctx.fillStyle=Math.random()<.24?'#7F35F3':'#f8f3ff';ctx.fillText('01#%X'[Math.random()*5|0],x-r+a*u/3+shift,y-r+j*u/3+u*.4)}}tick++}
+draw();onresize=draw;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(draw,400);}
+// Ask the Lua side for the current open state after the UI has installed its message listener.
+if(typeof GetParentResourceName==='function')send('ready').catch(()=>{});
+</script></html>
